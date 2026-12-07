@@ -2171,7 +2171,21 @@ da cui, è ottenuto
         z=x+iy.
     \end{equation*}
 \end{definition}
-Un numero complesso coniugato di un numero complesso è il numero ottenuto dal primo cambiando di segno alla parte immaginaria.
+\begin{definition}[Insieme dei numeri complessi]
+	L'insieme dei numeri si denota con $\mathbb{C}$, dove:
+	\begin{equation*}
+		\mathbb{C} = \{a+ib \;|\; a,b\in\mathbb{R},\; i^2=-1\}
+	\end{equation*}
+\end{definition}
+Di solito, i numeri complessi si indicano con le ultime lettere dell’alfabeto: $z$, $w$,...
+
+\begin{definition}[Parte reale e immaginaria]
+	Dato il numero complesso $z = x + iy$, i numeri reali $x$ e $y$ si dicono rispettivamente parte reale e parte immaginaria di $z$ e si scrive:
+	\begin{equation*}
+		x = Re(z),\; y = Im(z).
+	\end{equation*}
+\end{definition}
+
 \begin{definition}[Numero complesso coniugato]\label{def:complesso_coniugato}
     Dato il numero complesso
     \begin{equation*}
@@ -2182,6 +2196,59 @@ Un numero complesso coniugato di un numero complesso è il numero ottenuto dal p
         \bar {z}=x-iy.
     \end{equation*}
 \end{definition}
+
+\paragraph{Osservazione non ufficiale:} $\bar{z}$ corrisponde al punto $(x,−y)$ simmetrico di $(x, y)$ rispetto all’asse reale. Vedere Figura \ref{fig:numero-complesso-coniugato}.
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[
+		x=1.15cm,
+		y=1.15cm,
+		line cap=round,
+		line join=round,
+		>=Stealth
+		]
+		% Punti corrispondenti a z=a+ib e al suo coniugato
+		\coordinate (Z) at (2.2,1.35);
+		\coordinate (Zbar) at (2.2,-1.35);
+		
+		% Assi del piano complesso
+		\draw[thick,->] (-2.1,0) -- (4.4,0) node[right] {$\operatorname{Re}$};
+		\draw[thick,->] (0,-2.05) -- (0,2.05) node[above] {$\operatorname{Im}$};
+		
+		% Proiezioni e segmento che unisce z e il suo coniugato
+		\draw[thick,dashed] (0,1.35) -- (Z);
+		\draw[thick,dashed] (0,-1.35) -- (Zbar);
+		\draw[thick] (Zbar) -- (Z);
+		
+		% Modulo di z
+		\draw[thick] (0,0) -- (Z);
+		\node[fill=white,inner sep=1pt,rotate=32] at (1.10,0.77) {$|z|$};
+		
+		% Punti e riferimenti numerici
+		\fill (Z) circle[radius=2pt];
+		\fill (Zbar) circle[radius=2pt];
+		\fill (2.2,0) circle[radius=2pt];
+		\node[below right=2pt] at (2.2,0) {$a$};
+		\node[left=4pt] at (0,1.35) {$b$};
+		\node[left=4pt] at (0,-1.35) {$-b$};
+		
+		% Etichette dei numeri complessi
+		\node[anchor=west] at (2.35,1.35) {$z=a+ib$};
+		\node[anchor=west] at (2.35,-1.35) {$\overline{z}$};
+	\end{tikzpicture}
+	\caption{Numero complesso $z$ e suo coniugato $\overline{z}$ nel piano complesso.}
+	\label{fig:numero-complesso-coniugato}
+\end{figure}
+
+\begin{definition}[Modulo di un immaginario]
+	Sia $z\in\mathbb{C}$, il modulo è definito come
+	\begin{equation*}
+		|z|=\sqrt{x^2+y^2}
+	\end{equation*}
+	e rappresenta la distanza del punto $(x, y)$ dall’origine.
+\end{definition}
+\paragraph{Osservazione:} $|z|\geq0$.
 
 \begin{definition}[Applicazione Lineare]\label{def:applicazione_lineare}
 	Siano $A$ e $B$ due spazi vettoriali definiti sullo stesso campo $C$. Una funzione $f:A\rightarrow B$ è un'\gls{applicazione lineare} se soddisfa le seguenti proprietà $\forall x,y\in A$ e $\forall a\in C$:
