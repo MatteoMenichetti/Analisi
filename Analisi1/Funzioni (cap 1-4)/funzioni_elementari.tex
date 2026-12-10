@@ -414,15 +414,44 @@ Vedere Figura \ref{fig:confronto-esponenziale-logaritmo}.
 
 \begin{property}[Proprietà dei logaritmi]
 Fissata $a\in\mathbb R^+$ e dati $x,y\in\mathbb R$, allora:
-    \begin{itemize}
+    \begin{enumerate}
         \item $\log_a(xy)=\log_a(x)+\log_a(y)$,
         \item $\log_a\left(\frac{x}{y}\right)=\log_a(x)-\log_a(y)$,
         \item $\log_a\left(x^\beta\right)=\beta\log_a(x)$, per $\beta\in\mathbb R$,
         \item $\log_b(x)=\frac{\log_a(x)}{\log_a b}$ con $b\in\mathbb R^+$ e $a\neq1\neq b$,
         \item $\log_a x$ è strettamente crescente su $\mathbb R^+$ se $a>1$,
         \item $\log_a x$ è strettamente decrescente su $\mathbb R^+$ se $0<a<1$.
-    \end{itemize}
+    \end{enumerate}
 \end{property}
+
+\paragraph{Spiegazione Proprietà dei logaritmi:}
+\begin{itemize}
+	\item [2] logaritmi sono, per definizione, degli esponenti ($\log_a(b) = c \iff a^c = b$).\\
+	È applicata la proprietà delle potenze per la divisione tra due potenze con la stessa base: si sottraggono gli esponenti ($\frac{a^m}{a^n} = a^{m-n}$).\\
+	Dato che i logaritmi sono gli esponenti, dividere gli argomenti dentro il logaritmo equivale a sottrarre i loro esponenti (cioè i logaritmi stessi).\\
+	$\log_2\left(\frac{32}{4}\right)$:
+	\begin{enumerate}
+		\item Senza la proprietà: Fai prima la divisione: $\frac{32}{4} = 8$. Poi calcoli $\log_2(8)$, che fa 3 (perché $2^3 = 8$).
+		\item Con la proprietà: Trasformi la divisione in una sottrazione:
+		$$\log_2\left(\frac{32}{4}\right) = \log_2(32) - \log_2(4)$$
+		Ora calcoli i due logaritmi separatamente: $\log_2(32) = 5$ (perché $2^5 = 32$) e $\log_2(4) = 2$ (perché $2^2 = 4$).
+		Infine sottrai: $5 - 2 =$ 3.
+	\end{enumerate}
+	\item [3] Si chiama proprietà della potenza (o dell'esponente) e dice che il logaritmo di una potenza è uguale all'esponente portato davanti, moltiplicato per il logaritmo della base della potenza.
+	È sufficiente ricordare che un logaritmo è un esponente.
+	$\log_a(x) = k$ equivale a $x = a^k$.
+	Se prendi $x$ e lo elevi alla $\beta$ il risultato è
+	$$x^\beta = (a^k)^\beta$$.\\
+	Per la proprietà delle potenze (potenza di potenza), si moltiplicano gli esponenti:
+	$$(a^k)^\beta = a^{k \cdot \beta}$$
+	Qual è l'esponente a cui devi elevare $a$ per ottenere $a^{k \cdot \beta}$? Proprio $k \cdot \beta$, cioè $\beta \cdot \log_a(x)$. Ecco perché l'esponente $\beta$ "scende" davanti al logaritmo.\\
+	Calcoliamo $\log_2\left(8^2\right)$:
+	Senza la proprietà: Calcoli prima $8^2 = 64$. Poi trovi $\log_2(64) =$ 6 (perché $2^6 = 64$).
+	Con la proprietà: Porti l'esponente $2$ davanti:
+	$$\log_2\left(8^2\right) = 2 \cdot \log_2(8)$$
+	Sai che $\log_2(8) = 3$ (perché $2^3 = 8$), quindi:
+	$$2 \cdot 3 = \mathbf{6}$$
+\end{itemize}
 
 \begin{figure}[ht!]
 	\centering
