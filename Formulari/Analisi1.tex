@@ -1,0 +1,111 @@
+\section{Analisi 1}
+\subsection{Logaritmi}
+\begin{property}[Proprietà dei logaritmi]
+	Fissata $a\in\mathbb R^+$ e dati $x,y\in\mathbb R$, allora:
+	\begin{enumerate}
+		\item $\log_a(xy)=\log_a(x)+\log_a(y)$,
+		\item $\log_a\left(\frac{x}{y}\right)=\log_a(x)-\log_a(y)$,
+		\item $\log_a\left(x^\beta\right)=\beta\log_a(x)$, per $\beta\in\mathbb R$,
+		\item $\log_b(x)=\frac{\log_a(x)}{\log_a b}$ con $b\in\mathbb R^+$ e $a\neq1\neq b$,
+		\item $\log_a x$ è strettamente crescente su $\mathbb R^+$ se $a>1$,
+		\item $\log_a x$ è strettamente decrescente su $\mathbb R^+$ se $0<a<1$.
+	\end{enumerate}
+\end{property}
+
+\subsection{Limiti Notevoli}
+\begin{proposition}
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty}n^\alpha=
+		\begin{cases}
+			+\infty & \text{se } \alpha>0,\\
+			1 &\text{se } \alpha = 0,\\
+			0 &\text{se } \alpha<0.
+		\end{cases}
+	\end{equation*}
+\end{proposition}
+
+\begin{proposition}
+	Se $b>0$ e $\lim_{n\rightarrow+\infty}a_n=a\in\mathbb R$, allora
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty} b^{a_n}=b^a.
+	\end{equation*}
+	Se $\lim_{n\rightarrow+\infty}a_n =\infty$, allora
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty}b^a_n=
+		\begin{cases}
+			+\infty & \text{se } b>1,\\
+			1 &\text{se } b = 1,\\
+			0 &\text{se } 0<b<1.
+		\end{cases}
+	\end{equation*}
+\end{proposition}
+
+\begin{proposition}
+	Se $\alpha\in\mathbb R$ e $a_n$ è una successione positiva convergente ad $a>0$, allora
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty}a_n^\alpha =a^\alpha.
+	\end{equation*}
+	Se $\lim_{n\rightarrow+\infty}a_n=+\infty$, allora
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty}a_n^\alpha=
+		\begin{cases}
+			+\infty & \text{se } \alpha>0,\\
+			1 &\text{se } \alpha = 0,\\
+			0 &\text{se } \alpha<0.
+		\end{cases}
+	\end{equation*}
+\end{proposition}
+
+\begin{proposition}
+	Se $b>0,\, b\neq 1,\, \lim_{n\rightarrow+\infty}a_n=a$ con $a_n,\, a>0$, allora
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty}\log_b a_n=\log_b a.
+	\end{equation*}
+	Se $\lim_{n\rightarrow+\infty}a_n=+\infty$ e $b>1$ allora
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty}\log_b a_n=+\infty,
+	\end{equation*}
+	mentre $\lim_{n\rightarrow+\infty}a_n=0$ e $b>1$
+	\begin{equation*}
+		\lim_{n\rightarrow+\infty}\log_b a_n=-\infty.
+	\end{equation*}
+\end{proposition}
+
+\subsection{Derivazione}
+\begin{equation*}
+	\frac{d}{dx}(\alpha f+\beta g)(x) = \alpha\frac{df}{dx}(x)+\beta\frac{dg}{dx}(x) \quad\text{\textbf{Linearità}}
+\end{equation*}
+\begin{equation*}
+	\frac{d}{dx}(f\cdot g)(x) = \frac{df}{dx}(x)g(x)+f(x)\frac{dg}{dx}(x)
+	\quad\text{\textbf{Regola di Leibnitz}}
+\end{equation*}
+\begin{equation*}
+	\frac{d}{dx}\left(\frac{f}{g}\right)(x)=\frac{\frac{df}{dx}(x)g(x) - f(x)\frac{dg}{dx}(x)}{g^2(x)}
+\end{equation*}
+\begin{equation*}
+	\frac{d}{dx}[f(g(x))]=f'(g(x))\cdot g'(x).
+\end{equation*}
+
+\subsection{Derivate note}
+\begin{equation*}
+	\begin{matrix}
+		D(\tan x) &=& \frac{1}{\cos^2x} &=& \tan^2x+1\\\\
+		D(\sin x) &=& \cos x\\\\
+		D(\cos x) &=& -\sin x\\\\
+		D(\ln{|x|}) &=& \frac{1}{x}\\\\
+		D(\log_b{|x|}) &=& \frac{1}{x\ln b} && \text{per } b>0,\, b\neq 1\\\\
+		D(a^x) &=& a^x\ln a && \text{per } a>0\\\\
+		D(|x|) &=& \frac{x}{|x|}\\\\
+		D(x^n) &=& nx^{n-1}
+	\end{matrix}
+\end{equation*}
+
+\section{Integrazione}
+
+\subsection{Integrali fondamentali}
+\begin{equation*}
+	\begin{matrix}
+		\int \frac{h'(x)}{1+[]h(x)]^2} dx &=& \arctan(h(x)) + c\\
+		\int \frac{1}{\sqrt{1-x^2}}dx &=& \arcsin(x) + c
+	\end{matrix}
+\end{equation*}

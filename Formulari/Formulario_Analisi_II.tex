@@ -1,0 +1,2131 @@
+% =====================================================================
+% Formulario di Analisi II (Informatica) -- scritto 11 febbraio 2027
+% Fonte delle formule: repository https://github.com/MatteoMenichetti/Analisi
+% (commit 7ca5be8), sorgenti .tex che generano Analisi.pdf.
+% Ogni blocco copiato dal sorgente e' preceduto da un commento
+% "% src: <file>:<riga>"; il riferimento "[Appunti p. N]" e' la pagina di Analisi.pdf.
+% Gli enunciati sono copiati alla lettera; note, etichette e rimandi interni sono stati
+% tolti. I refusi dei sorgenti NON sono corretti nel testo: sono elencati nell'Errata.
+% =====================================================================
+\documentclass[9pt,a4paper]{extreport}
+\IfFileExists{italian.ldf}{\usepackage[italian]{babel}}{}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsthm, amssymb, amsmath}
+\usepackage{systeme}
+\usepackage{multirow}
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=1.0cm, bottom=1.1cm]{geometry}
+\usepackage[overload]{empheq}
+\usepackage{array}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{yhmath}
+\usepackage{soul}
+\usepackage[normalem]{ulem}
+\usepackage[mathscr]{euscript}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{needspace}
+% Riferimenti dinamici alle pagine di Analisi.pdf: si leggono da Analisi.aux (compilare prima Analisi.tex
+% della repository e tenere Analisi.aux nella stessa cartella). Se il file manca, nessun riferimento.
+\IfFileExists{Analisi.aux}{\usepackage{xr}\externaldocument{Analisi}}{}
+\makeatletter
+\newcommand{\apref}[1]{\@ifundefined{r@#1}{}{\par\nopagebreak\noindent\hfill{\scriptsize\color{gray}[Appunti p.~\pageref{#1}]}\par\vspace{3pt}}}
+\makeatother
+\usepackage{enumitem}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\definecolor{cEDO}{HTML}{1F5FA8}
+\definecolor{cINT}{HTML}{2E7D32}
+\definecolor{cEST}{HTML}{C75B12}
+\definecolor{cLIM}{HTML}{7B3FA0}
+\definecolor{cA1}{HTML}{555555}
+\newtcolorbox{esbox}[2]{enhanced,breakable,colback=#1!4,colframe=#1,boxrule=0.8pt,arc=2pt,fonttitle=\sffamily\bfseries\small,title={#2},left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=3pt,after skip=3pt}
+\titleformat{\chapter}[hang]{\sffamily\Large\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-14pt}{6pt}
+\setlist{nosep,leftmargin=1.2em}
+\DeclareSymbolFont{rsfs}{U}{rsfs}{m}{n}
+\DeclareSymbolFontAlphabet{\mathscrsfs}{rsfs}
+\DeclareMathOperator{\di}{d\!}
+\newcommand*\eval[3]{\left.#1\right\rvert_{#2}^{#3}}
+\newcommand{\verteq}{\rotatebox{90}{$=$}}
+\newcommand{\horeq}{\rotatebox{45}{$=$}}
+\newcommand{\equalto}[2]{\underset{\scriptstyle\overset{\mkern4mu\verteq}{#2}}{#1}}
+\newcommand{\equaltoup}[2]{\overset{\scriptstyle\underset{\mkern4mu\verteq}{#2}}{#1}}
+\newcommand{\vertin}{\rotatebox{-90}{$\,\in$}}
+\newcommand{\into}[2]{\underset{\scriptstyle\overset{\mkern4mu\vertin}{#2}}{#1}}
+\newcommand{\vertneq}{\rotatebox{90}{$\,\neq$}}
+\newcommand{\neqto}[2]{\underset{\scriptstyle\overset{\mkern4mu\vertneq}{#2}}{#1}}
+\newcommand{\Vertrarrow}{\rotatebox{-90}{$\Rightarrow$}}
+\newcommand{\Vrightarrow}[2]{\underset{\scriptstyle\overset{\mkern4mu\Vertrarrow}{#2}}{#1}}
+\newcommand{\vertrarrow}{\rotatebox{-90}{$\,\rightarrow$}}
+\newcommand{\vrightarrow}[2]{\underset{\scriptstyle\overset{\mkern4mu\vertrarrow}{#2}}{#1}}
+\newcommand{\vertrarrowup}{\rotatebox{90}{$\,\rightarrow$}}
+\newcommand{\vrightarrowup}[2]{\underset{\scriptstyle\overset{\mkern4mu\vertrarrowup}{#2}}{#1}}
+\newcommand{\vertIff}{\rotatebox{-90}{$\iff$}}
+\theoremstyle{definition}
+\newtheorem*{theorem}{Teorema}
+\newtheorem*{corollary}{Corollario}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{definition}{Definizione}
+\newtheorem*{remark}{Osservazione}
+\newtheorem*{property}{Proprietà}
+\newtheorem*{proposition}{Proposizione}
+\newtheorem*{alg}{Algoritmo}
+\newenvironment{frag}[1]{\par\addvspace{3pt}\noindent\textbf{#1.}\ }{\par}
+
+\newcommand{\errref}[1]{\noindent{\scriptsize\color{red!60!black}$\dagger$ Errata n.~#1 (in fondo)}\par}
+\newcommand{\cor}{\textsuperscript{\dag}}
+\newcommand{\integr}{\textsuperscript{\ddag}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+% ======================== CAPITOLO: FORMULARIO PER ESAME ========================
+\chapter{Formulario per esame}
+{\footnotesize\color{gray}Scritto 11 febbraio 2027. \ddag{} = non negli appunti (aggiunto da me); \dag{} = refuso dell'originale, qui già corretto (vedi Errata).\par}
+\vspace{2pt}
+\begin{tcolorbox}[enhanced,colback=black!3,colframe=black!70,boxrule=0.7pt,arc=2pt,title={\sffamily\bfseries A COLPO D'OCCHIO --- che esercizio è, che formula uso},fonttitle=\small,left=3pt,right=3pt,top=2pt,bottom=2pt]
+\renewcommand{\arraystretch}{1.1}\small
+\begin{tabularx}{\linewidth}{@{}>{\columncolor{cEDO}\color{white}\bfseries\centering\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{3.1cm}X@{}}
+\textbf{Es.1}&\textbf{EDO + Cauchy}&$y'+a(x)y=f(x)\Rightarrow$ \textbf{lineare 1°}: $y=e^{-A}\big(c+\!\int e^{A}f\big)$.\ \ $y'=f(x)g(y)\Rightarrow$ \textbf{separabile}: $\int\frac{dy}{g(y)}=\int f\,dx$ (+ costanti $g(\bar y)=0$).\ \ $ay''+by'+cy=f\Rightarrow$ \textbf{2° ordine}: $y=z+\bar y$, $a\lambda^2+b\lambda+c=0$.\\[2pt]
+\rowcolor{white}
+\cellcolor{cINT}\color{white}\bfseries\centering Es.2&\textbf{$\iint_D f\,dx\,dy$}&\textbf{Disegna $D$}. Tra due grafici $\Rightarrow$ \textbf{riduzione} ($y$-semplice o $x$-semplice). Cerchi, corone, settori, $x^2+y^2$ $\Rightarrow$ \textbf{polari}: $x=\rho\cos\theta,\ y=\rho\sin\theta,\ dx\,dy=\rho\,d\rho\,d\theta$.\\[2pt]
+\cellcolor{cEST}\color{white}\bfseries\centering Es.3&\textbf{Estremi di $f(x,y)$}&``punti critici e natura'' $\Rightarrow$ $\nabla f=0$ + \textbf{Hessiana}.\ \ ``max/min assoluti su $D$'' $\Rightarrow$ critici interni + \textbf{bordo} (parametrizzo o Lagrange) + \textbf{confronto} di tutti i valori.\\[2pt]
+\cellcolor{cLIM}\color{white}\bfseries\centering Es.4&\textbf{Limite / continuità}&\textbf{Restrizioni} (assi, $y=mx$): se differiscono $\Rightarrow$ \textbf{non esiste}. Se tutte uguali a $\ell$ $\Rightarrow$ \textbf{polari}: $|f-\ell|\le g(\rho)\to0$. Continuità/derivata direzionale: \textbf{definizione}.\\
+\end{tabularx}
+\end{tcolorbox}
+
+% ---------------------------------------------------------------- ES. 1
+\begin{esbox}{cEDO}{ES.~1 --- EQUAZIONI DIFFERENZIALI (Cauchy + ``più ampio intervallo'')}
+\textbf{\textcolor{cEDO}{Lineare del 1° ordine}} \ $y'+a(x)y=f(x)$ 
+\[y(x)=e^{-A(x)}\Big(c+\int e^{A(x)}f(x)\,dx\Big),\qquad A'(x)=a(x).\]
+\textbf{Cauchy} $y(x_0)=y_0$ (oppure trova $c$ imponendo la condizione):
+\[y(x)=y_0\,e^{-A(x)}+e^{-A(x)}\int_{x_0}^{x}e^{A(\tau)}f(\tau)\,d\tau,\qquad A(x)=\int_{x_0}^{x}a(\tau)\,d\tau\ \ \dag\]
+Intervallo: il più ampio $I\ni x_0$ in cui $a,f$ sono continue.\par
+\textbf{\textcolor{cEDO}{A variabili separabili}} \ $y'=f(x)g(y)$ \par
+\textbf{1.} $g(\bar y)=0\Rightarrow y(x)\equiv\bar y$ \textbf{è soluzione (costante): non perderla}.\quad \textbf{2.} Se $g(y)\neq0$: $\displaystyle\int\frac{dy}{g(y)}=\int f(x)\,dx\ \Rightarrow\ G(y)=F(x)+c$.\quad \textbf{3.} Esplicita $y=G^{-1}(F(x)+c)$, poi imponi $y(x_0)=y_0$.\par
+Intervallo: tra le soluzioni trovate, il più ampio intervallo contenente $x_0$ dove la formula è definita e $f$ continua (esclusi i punti dove perde senso, es.\ $x=0$ se compare $\frac1x$). \emph{Fratti semplici}: $\frac{1}{y(1-y)}=\frac1y+\frac1{1-y}$.\par\smallskip
+\textbf{\textcolor{cEDO}{Lineare del 2° ordine a coeff.\ costanti}} \ $ay''+by'+cy=f(x)$ \par
+\textbf{Integrale generale:} $y=z+\bar y$ \ ($z$ = omogenea con $c_1,c_2$; $\bar y$ = una soluzione particolare). \ $p(\lambda)=a\lambda^2+b\lambda+c$, $\Delta=b^2-4ac$.
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{|c|c|c|}\hline\rowcolor{cEDO!15}
+\textbf{$\Delta>0$}&\textbf{$\Delta=0$}&\textbf{$\Delta<0$}\\\hline
+$\lambda_{1,2}=\frac{-b\pm\sqrt\Delta}{2a}$&$\lambda=-\frac{b}{2a}$&$\alpha=-\frac{b}{2a},\ \beta=\frac{\sqrt{4ac-b^2}}{2a}$\\
+$z=c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$&$z=(c_1+c_2x)e^{\lambda x}$&$z=e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$\\\hline
+\end{tabular}\end{center}
+\textbf{Soluzione particolare} (metodo di somiglianza): \textbf{derivo $\bar y$ due volte, sostituisco, uguaglio i coefficienti} (sistema).
+\begin{center}\renewcommand{\arraystretch}{1.18}\small
+\begin{tabular}{|l|l|l|}\hline\rowcolor{cEDO!15}
+\textbf{se $f(x)=$}&\textbf{provo $\bar y=$}&\textbf{se c'è risonanza}\\\hline
+polinomio di grado $n$&polinomio $\sum A_kx^k$ di grado $n$&grado $n{+}1$ se $c=0$; $n{+}2$ se $b=c=0$\\
+$Ae^{\lambda x}$&$c\,e^{\lambda x}$&$\lambda$ radice di $p$: $c\,x^me^{\lambda x}$ ($m$ = molteplicità)\\
+$A\cos\omega x+B\sin\omega x$&$c_1\cos\omega x+c_2\sin\omega x$ (sempre \emph{entrambi})&\ddag{} se $\pm i\omega$ radici ($\alpha=0,\beta=\omega$): moltiplica per $x$\\
+$e^{\lambda x}[A\cos\omega x+B\sin\omega x]$&$e^{\lambda x}(c_1\cos\omega x+c_2\sin\omega x)$&\\
+$e^{\lambda x}p_n(x)$&$e^{\lambda x}q(x)$, $\deg q=n$&$\lambda$ radice: $\deg q=n+1$\\\hline
+\end{tabular}\end{center}
+\textbf{Cauchy} $y(x_0)=y_0,\ y'(x_0)=y_1$: si impone sull'\emph{integrale generale completo} $y=z+\bar y$ (derivare $y$ intera). \ \ddag{} Condizione $\lim_{x\to+\infty}y=0$: azzera i termini con $e^{\lambda x}$, $\lambda>0$ (es.\ compito 9 lug 2024: $\lambda=6,-3$). \ Se $f$ non è di questi tipi: \emph{variazione delle costanti} $\bar y=c_1(x)y_1+c_2(x)y_2$ con $c_1'y_1+c_2'y_2=0$, $c_1'y_1'+c_2'y_2'=f/a$.
+\end{esbox}
+
+% ---------------------------------------------------------------- ES. 2
+\begin{esbox}{cINT}{ES.~2 --- INTEGRALE DOPPIO}
+\textbf{Prima cosa: disegna $D$ e trova le intersezioni dei bordi} (sono gli estremi).\par\smallskip
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{5.2cm}|X|}\hline\rowcolor{cINT!15}
+\textbf{Se $D$ è\ldots}&\textbf{uso}\\\hline
+\textbf{$y$-semplice}: $a\le x\le b,\ g_1(x)\le y\le g_2(x)$&$\displaystyle\iint_Df\,dx\,dy=\int_a^b\Big(\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\Big)dx$\\\hline
+\textbf{$x$-semplice}: $c\le y\le d,\ h_1(y)\le x\le h_2(y)$&$\displaystyle\iint_Df\,dx\,dy=\int_c^d\Big(\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\Big)dy$\\\hline
+\textbf{unione} di domini semplici $D_1\cup\dots\cup D_k$ (senza punti interni in comune)&$\displaystyle\iint_D=\sum_i\iint_{D_i}$ (spezza $D$)\\\hline
+\textbf{cerchio, corona, settore, semicerchio}; $f$ contiene $x^2+y^2$&\textbf{polari}: $\displaystyle\iint_{T}f(x,y)\,dx\,dy=\iint_{S}f(\rho\cos\theta,\rho\sin\theta)\;\boldsymbol{\rho}\,d\rho\,d\theta$, con $x=\rho\cos\theta,\ y=\rho\sin\theta$\\\hline
+\end{tabularx}\end{center}
+\ddag{} \textbf{Intervalli in polari}: disco $\rho\le R$ o corona $r_1\le\rho\le r_2$: $\theta\in[0,2\pi]$ \ $|$ \ $y\ge0$: $\theta\in[0,\pi]$ \ $|$ \ $x\ge0$: $\theta\in[-\frac\pi2,\frac\pi2]$ \ $|$ \ $x,y\ge0$: $\theta\in[0,\frac\pi2]$ \ $|$ \ $y\ge|x|$: $\theta\in[\frac\pi4,\frac{3\pi}4]$. Cerchio non centrato in $O$: trasla il centro. Con $|x|,|y|$: spezza per segno o usa le simmetrie.\par
+\textbf{Integrali trigonometrici}: $\cos^2x=\frac{1+\cos2x}{2}$, \ $\sin^2x=\frac{1-\cos2x}{2}$, \ $\sin x\cos x=\frac12\sin2x$. \ Area $=\iint_D1\,dx\,dy$. \ \ddag{} Simmetria: $f$ dispari in $x$ e $D$ simmetrico rispetto all'asse $y$ $\Rightarrow\iint=0$.
+\end{esbox}
+
+% ---------------------------------------------------------------- ES. 3
+\begin{esbox}{cEST}{ES.~3 --- ESTREMI DI $f(x,y)$}
+\textbf{\textcolor{cEST}{(a) Punti critici e loro natura}} \par
+\textbf{1.} Risolvi $\nabla f=(f_x,f_y)=(0,0)$ $\to$ punti critici $P_0$.\quad \textbf{2.} In $P_0$ calcola $\det Hf=f_{xx}f_{yy}-f_{xy}^2$ (con $f\in C^2$ vale $f_{xy}=f_{yx}$).
+\begin{center}\renewcommand{\arraystretch}{1.18}\small
+\begin{tabular}{|c|c|}\hline\rowcolor{cEST!15}
+\textbf{$\det Hf(P_0)$ e segno di $f_{xx}$}&\textbf{$P_0$ è}\\\hline
+$\det>0$ e $f_{xx}>0$&\textbf{minimo} locale\\
+$\det>0$ e $f_{xx}<0$&\textbf{massimo} locale\\
+$\det<0$&\textbf{sella}\\
+$\det=0$&il test \textbf{non} decide: studia a mano il segno di $f(x,y)-f(P_0)$ (es.\ lungo rette/curve per $P_0$)\\\hline
+\end{tabular}\end{center}
+\textbf{\textcolor{cEST}{(b) Massimo e minimo assoluti su $K$ chiuso e limitato}} \par
+\textbf{Weierstrass}: $f$ continua su $K$ compatto $\Rightarrow$ massimo e minimo assoluti \textbf{esistono}. Procedura:
+\begin{enumerate}[nosep,leftmargin=1.5em]
+\item \textbf{Interno}: punti critici $\nabla f=0$ in $\mathrm{int}\,K$ (e punti dove $f$ \emph{non} è differenziabile).
+\item \textbf{Bordo}: per \emph{ogni} lato/arco, parametrizza e riduci a una variabile $\varphi(t)=f(x(t),y(t))$ su $[t_0,t_1]$: valuta $\varphi$ agli \textbf{estremi (vertici)} e dove $\varphi'(t)=0$. Segmento $P_0P_1$: $(x,y)=P_0+t(P_1-P_0),\ t\in[0,1]$ \ddag{}; circonferenza: $(x_0+R\cos t,\,y_0+R\sin t)$ \ddag{}. \textbf{Oppure Lagrange} (bordo $g(x,y)=k$, $\nabla g\ne0$): $L=f-\lambda(g-k)$ \dag{}, $\ \nabla f=\lambda\nabla g,\ g=k$.
+\item \textbf{Confronto}: scrivi tutti i valori di $f$ (critici interni, punti del bordo, vertici); il più grande è il \textbf{massimo}, il più piccolo il \textbf{minimo} assoluto.
+\end{enumerate}
+\emph{Una variabile} (per i lati): max/min di $\varphi$ su $[a,b]$ = confronto tra $\varphi(a),\varphi(b)$ e i valori nei punti con $\varphi'=0$ (Fermat).
+\end{esbox}
+
+% ---------------------------------------------------------------- ES. 4
+\begin{esbox}{cLIM}{ES.~4 --- LIMITE, CONTINUITÀ, DERIVATA DIREZIONALE}
+\textbf{\textcolor{cLIM}{Limite} $\displaystyle\lim_{(x,y)\to(x_0,y_0)}f(x,y)$}\par
+\textbf{1. Restrizioni} (prova subito): $y=y_0$, $x=x_0$, $y-y_0=m(x-x_0)$, parabole\ldots{} Se due restrizioni danno limiti diversi (o il limite dipende da $m$) $\Rightarrow$ \textbf{il limite non esiste}.\par
+\textbf{2. Se tutte coincidono con $\ell$} $\Rightarrow$ conferma con le \textbf{polari} (teorema): $x=x_0+\rho\cos\theta,\ y=y_0+\rho\sin\theta$,
+\[\lim_{(x,y)\to(x_0,y_0)}f=\ell\iff\lim_{\rho\to0^+}f(x_0+\rho\cos\theta,\,y_0+\rho\sin\theta)=\ell\ \ \text{\textbf{uniformemente rispetto a }}\theta.\]
+\ddag{} Nella pratica: maggiora $|f-\ell|\le g(\rho)$ con $g(\rho)\to0$ \emph{indipendente da $\theta$} (si usano $|\cos\theta|,|\sin\theta|\le1$; $|xy|\le\frac12(x^2+y^2)$; limiti notevoli $\frac{\sin t}{t}\to1,\ \frac{1-\cos t}{t^2}\to\frac12,\ \frac{e^t-1}{t}\to1$ per $t\to0$).\par\smallskip
+\textbf{\textcolor{cLIM}{Continuità in $P$}}: $\ \lim_{(x,y)\to P}f(x,y)=f(P)$. Funzione definita a tratti: studia il limite nel punto di raccordo (spesso $O$).\par\smallskip
+\textbf{\textcolor{cLIM}{Derivate in $P=(x_0,y_0)$}} \emph{(usa la definizione se $f$ è definita a tratti o non sai se è differenziabile)} 
+\[f_x(P)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}{h},\qquad D_{\vec v}f(P)=\lim_{h\to0}\frac{f(P+h\vec v)-f(P)}{h}\ \ (\|\vec v\|=1).\]
+\textbf{Differenziabile in $P$} se esiste $\nabla f(P)$ e $\displaystyle\lim_{h\to0}\frac{f(P+h)-f(P)-\langle\nabla f(P),h\rangle}{\|h\|}=0$ \. \ \textbf{Teorema del differenziale}: derivate parziali \emph{continue} in $P$ $\Rightarrow$ differenziabile. \ Differenziabile $\Rightarrow$ continua, e $D_{\vec v}f(P)=\langle\nabla f(P),\vec v\rangle$. \ Piano tangente $\dag$: $z=f(P)+f_x(P)(x-x_0)+f_y(P)(y-y_0)$.
+\end{esbox}
+
+% ---------------------------------------------------------------- ANALISI 1
+\begin{esbox}{cA1}{ANALISI 1 --- LE FORMULE CHE SERVONO}
+\begin{multicols}{2}\small
+\textbf{Derivate} \ $D(fg)=f'g+fg'$, \ $D\!\left(\frac fg\right)=\frac{f'g-fg'}{g^2}$, \ $D[f(g(x))]=f'(g)\,g'$.\\
+$D x^n=nx^{n-1}$, $D e^x=e^x$, $D a^x=a^x\ln a$, $D\ln|x|=\frac1x$, $D\sin x=\cos x$, $D\cos x=-\sin x$, $D\tan x=\frac1{\cos^2x}=1+\tan^2x$, $D\arctan x=\frac1{1+x^2}$.\par\smallskip
+\textbf{Integrali} \ \textbf{Parti}: $\int fg'=fg-\int f'g$. \ \textbf{Sostituzione}: $\int f(g(x))g'(x)dx=\big[\int f(t)dt\big]_{t=g(x)}$.\\
+\textbf{Fondamentali} (cap.~3 degli appunti) \dag: $\int\!\frac{h'(x)}{1+h(x)^2}dx=\arctan h(x)$, $\int\!\frac{dx}{\sqrt{1-x^2}}=\arcsin x$. \ddag{} $\int\!\frac1x=\ln|x|$, $\int\!e^x=e^x$, $\int\!\sin=-\cos$, $\int\!\cos=\sin$, $\int\!\frac{1}{ax+b}=\frac1a\ln|ax+b|$.\par\smallskip
+\textbf{Fratti semplici} $\frac{px+q}{x^2+bx+c}$:\\
+$\Delta>0$: $=\frac{A}{x-x_1}+\frac{B}{x-x_2}$, $A+B=p$, $-Ax_2-Bx_1=q$ $\dag$ \ $\Rightarrow A\ln|x-x_1|+B\ln|x-x_2|$.\\
+$\Delta=0$: $=\frac{A}{x-x_1}+\frac{B}{(x-x_1)^2}$, $A=p$, $-Ax_1+B=q$ $\Rightarrow A\ln|x-x_1|-\frac{B}{x-x_1}$.\\
+$\Delta<0$: $=\frac{A(2x+b)}{x^2+bx+c}+\frac{B}{x^2+bx+c}$, $2A=p$, $bA+B=q$ $\Rightarrow A\ln(x^2+bx+c)+\frac{2B}{\sqrt{-\Delta}}\arctan\frac{2x+b}{\sqrt{-\Delta}}$.\par
+\columnbreak
+\textbf{Goniometria} \ \textbf{relazioni fondamentali}: $\sin^2x+\cos^2x=1$ ($\cos^2x=1-\sin^2x$, $\sin^2x=1-\cos^2x$); $\tan x=\frac{\sin x}{\cos x}$; $\cot x=\frac{\cos x}{\sin x}=\frac1{\tan x}$; $\sec x=\frac1{\cos x}$; $\csc x=\frac1{\sin x}$ \dag.\\
+$\sin2\alpha=2\sin\alpha\cos\alpha$, \ $\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$.\\
+$\cos^2\alpha=\frac{1+\cos2\alpha}2$, \ $\sin^2\alpha=\frac{1-\cos2\alpha}2$, \ $\tan2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}$ $\dag$.\\
+$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$, $\ \cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$.\par\smallskip
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline\rowcolor{black!8}
+$\alpha$&$0$&$\frac\pi6$&$\frac\pi4$&$\frac\pi3$&$\frac\pi2$\\\hline
+$\sin\alpha$&$0$&$\frac12$&$\frac{\sqrt2}2$&$\frac{\sqrt3}2$&$1$\\
+$\cos\alpha$&$1$&$\frac{\sqrt3}2$&$\frac{\sqrt2}2$&$\frac12$&$0$\\\hline
+\end{tabular}\end{center}
+\textbf{Logaritmi} \ $\log_a(xy)=\log_ax+\log_ay$, $\log_a\frac xy=\log_ax-\log_ay$, $\log_a x^\beta=\beta\log_ax$, \ $a^{\log_ax}=x$ \ ($x,y>0$) $\dag$.\par\smallskip
+\textbf{Limiti notevoli}\ddag{} per $t\to0$: $\frac{\sin t}{t}\to1$, $\frac{1-\cos t}{t^2}\to\frac12$, $\frac{\tan t}{t}\to1$, $\frac{e^t-1}{t}\to1$, $\frac{\ln(1+t)}{t}\to1$.
+\end{multicols}
+\end{esbox}
+
+% ---------------------------------------------------------------- CHECKLIST
+\begin{tcolorbox}[enhanced,colback=yellow!8,colframe=black!60,boxrule=0.6pt,arc=2pt,title={\sffamily\bfseries\small PRIMA DI CONSEGNARE (ordine d'attacco: l'esercizio più algoritmico per primo)},left=3pt,right=3pt,top=2pt,bottom=2pt]
+\small\textbf{Es.1} sostituisci $\bar y$ nell'EDO; Cauchy sull'integrale \emph{completo}; scrivi l'intervallo; non perdere le costanti.\quad
+\textbf{Es.2} disegno di $D$; $\rho$ nello Jacobiano; estremi di $\theta$.\quad
+\textbf{Es.3} vertici e punti critici interni nel confronto; $\det=0$ non decide.\quad
+\textbf{Es.4} prima le restrizioni; poi le polari con una maggiorazione indipendente da $\theta$.
+\end{tcolorbox}
+
+% ======================== VERSIONE COMPATTA (1 pagina, 3 colonne, solo formule) ========================
+\clearpage
+\newgeometry{left=6mm,right=6mm,top=6mm,bottom=6mm}
+\pagestyle{empty}
+\newcommand{\cb}[2]{\par\Needspace{6\baselineskip}\vspace{1.5pt}\noindent\colorbox{#1}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{\color{white}\sffamily\bfseries #2}}\par\vspace{0.5pt}}
+\begingroup
+\fontsize{10.6}{12.4}\selectfont\raggedright
+\setlength{\parskip}{1pt}\setlength{\columnsep}{7pt}\setlength{\columnseprule}{0.3pt}
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
+{\sffamily\bfseries\normalsize Formulario Analisi II --- versione compatta}\hfill{\color{gray}$\ddag$ non negli appunti \ \ $\dagger$ refuso corretto (vedi Errata)}\par\vspace{1pt}
+\begin{multicols}{3}
+\cb{cEDO}{ES.1 --- EDO}
+\textbf{Lineare 1°} $y'+ay=f$, $A'=a$: $y=e^{-A}\big(c+\!\int e^{A}f\big)$. Cauchy: $y=y_0e^{-A}+e^{-A}\!\int_{x_0}^{x}\!e^{A(\tau)}f(\tau)d\tau$, $A=\!\int_{x_0}^{x}\!a$ $\dagger$. Intervallo: $I\ni x_0$ con $a,f$ continue.\par
+\textbf{Separabile} $y'=f(x)g(y)$: $g(\bar y)=0\Rightarrow y\equiv\bar y$; $g\neq0$: $\int\frac{dy}{g(y)}=\int f\,dx\Rightarrow G(y)=F(x)+c$. $\frac1{y(1-y)}=\frac1y+\frac1{1-y}$.\par
+\textbf{2° ordine} $ay''+by'+cy=f$: $y=z+\bar y$; $a\lambda^2+b\lambda+c=0$.\par
+$\Delta>0$: $z=c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$.\ \ $\Delta=0$: $z=(c_1+c_2x)e^{\lambda x}$, $\lambda=-\frac b{2a}$.\ \ $\Delta<0$: $z=e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$, $\alpha=-\frac b{2a}$, $\beta=\frac{\sqrt{4ac-b^2}}{2a}$.\par
+$\bar y$: poly$_n\to$ poly$_n$ ($c{=}0$: $n{+}1$; $b{=}c{=}0$: $n{+}2$) $|$ $Ae^{\lambda x}\to ce^{\lambda x}$ ($\lambda$ radice: $\cdot x^m$) $|$ $A\cos\omega x+B\sin\omega x\to c_1\cos\omega x+c_2\sin\omega x$ ($\ddag$ $\pm i\omega$ radici: $\cdot x$) $|$ $e^{\lambda x}[A\cos+B\sin]\to e^{\lambda x}(c_1\cos+c_2\sin)$ $|$ $e^{\lambda x}p_n\to e^{\lambda x}q$, $\deg q=n$ (radice: $n{+}1$). Poi derivo, sostituisco, uguaglio i coefficienti.\par
+Cauchy 2°: si impone su $y=z+\bar y$. $\ddag$ $\lim_{x\to+\infty}y=0$: azzera $e^{\lambda x}$ con $\lambda>0$. Variazione costanti: $c_1'y_1+c_2'y_2=0$, $c_1'y_1'+c_2'y_2'=\frac fa$.
+\cb{cINT}{ES.2 --- INTEGRALE DOPPIO}
+$y$-semplice ($a\le x\le b$, $g_1\le y\le g_2$): $\iint_Df=\int_a^b\!\!\int_{g_1(x)}^{g_2(x)}\!f\,dy\,dx$.\par
+$x$-semplice ($c\le y\le d$, $h_1\le x\le h_2$): $\iint_Df=\int_c^d\!\!\int_{h_1(y)}^{h_2(y)}\!f\,dx\,dy$. \ $D=\bigcup D_i$: $\iint_D=\sum_i\iint_{D_i}$.\par
+Polari: $x=\rho\cos\theta,\ y=\rho\sin\theta$: $\iint_Tf\,dx\,dy=\iint_Sf(\rho\cos\theta,\rho\sin\theta)\,\boldsymbol\rho\,d\rho\,d\theta$.\par
+$\ddag$ $\theta$: disco/corona $[0,2\pi]$; $y\ge0$ $[0,\pi]$; $x\ge0$ $[-\frac\pi2,\frac\pi2]$; $x,y\ge0$ $[0,\frac\pi2]$; $y\ge|x|$ $[\frac\pi4,\frac{3\pi}4]$.\par
+$\cos^2x=\frac{1+\cos2x}2$, $\sin^2x=\frac{1-\cos2x}2$, $\sin x\cos x=\frac12\sin2x$. Area $=\iint_D1$.
+\cb{cEST}{ES.3 --- ESTREMI DI $f(x,y)$}
+\textbf{Critici}: $\nabla f=0$. $\det Hf=f_{xx}f_{yy}-f_{xy}^2$: $\det>0,\,f_{xx}>0$ min; $\det>0,\,f_{xx}<0$ max; $\det<0$ sella; $\det=0$ non decide ($\mathrm{sgn}(f-f(P_0))$).\par
+\textbf{Assoluti su $K$ compatto} (Weierstrass): (1) critici interni e punti non differenziabili; (2) bordo: $\varphi(t)=f(x(t),y(t))$ su $[t_0,t_1]$: estremi e $\varphi'=0$; segmento $P_0+t(P_1-P_0)$, $t\in[0,1]$ $\ddag$; circonferenza $(x_0+R\cos t,\,y_0+R\sin t)$ $\ddag$; (3) confronta tutti i valori.\par
+\textbf{Lagrange}: $L=f-\lambda(g-k)$ $\dagger$; $\nabla f=\lambda\nabla g$, $g=k$, $\nabla g\ne0$.
+\cb{cLIM}{ES.4 --- LIMITI E CONTINUITÀ}
+\textbf{Restrizioni} $y=y_0$, $x=x_0$, $y-y_0=m(x-x_0)$: valori diversi $\Rightarrow\nexists$. Se tutte $=\ell$: \textbf{polari} $x=x_0+\rho\cos\theta$, $y=y_0+\rho\sin\theta$: $|f-\ell|\le g(\rho)\to0$ ($g$ indip.\ da $\theta$) $\Rightarrow\lim=\ell$ $\ddag$. $|xy|\le\frac12(x^2+y^2)$ $\ddag$. Continua in $P$: $\lim f=f(P)$.\par
+$f_x(P)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(P)}h$; \ $D_{\vec v}f(P)=\lim_{h\to0}\frac{f(P+h\vec v)-f(P)}h$, $\|\vec v\|=1$.\par
+Differenziabile: $\lim_{h\to0}\frac{f(P+h)-f(P)-\langle\nabla f(P),h\rangle}{\|h\|}=0$. $C^1\Rightarrow$ differenziabile $\Rightarrow$ continua; allora $D_{\vec v}f=\langle\nabla f,\vec v\rangle$. Piano tangente $\dagger$: $z=f(P)+f_x(P)(x-x_0)+f_y(P)(y-y_0)$.
+\cb{cA1}{ANALISI 1}
+\textbf{Derivate}: $D(fg)=f'g+fg'$; $D\frac fg=\frac{f'g-fg'}{g^2}$; $Df(g)=f'(g)g'$; $Dx^n=nx^{n-1}$; $De^x=e^x$; $Da^x=a^x\ln a$; $D\ln|x|=\frac1x$; $D\sin=\cos$; $D\cos=-\sin$; $D\tan=\frac1{\cos^2}=1+\tan^2$; $D\arctan=\frac1{1+x^2}$.\par
+\textbf{Integrali}: parti $\int fg'=fg-\int f'g$; sostituzione $\int f(g)g'=\big[\int f\big]_{t=g}$; $\int\frac{h'}{1+h^2}=\arctan h$ $\dagger$; $\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x$; $\ddag$ $\int\frac1x=\ln|x|$, $\int e^x=e^x$, $\int\sin=-\cos$, $\int\cos=\sin$.\par
+\textbf{Fratti} $\frac{px+q}{x^2+bx+c}$: $\Delta>0$: $\frac A{x-x_1}+\frac B{x-x_2}$, $A+B=p$, $-Ax_2-Bx_1=q$ $\dagger$; $\Delta=0$: $\frac A{x-x_1}+\frac B{(x-x_1)^2}$, $\int=A\ln|x-x_1|-\frac B{x-x_1}$; $\Delta<0$: $\frac{A(2x+b)}{x^2+bx+c}+\frac B{x^2+bx+c}$, $2A=p$, $bA+B=q$, $\int=A\ln(x^2+bx+c)+\frac{2B}{\sqrt{-\Delta}}\arctan\frac{2x+b}{\sqrt{-\Delta}}$.\par
+\textbf{Goniometria}: $\sin^2+\cos^2=1$; $\tan=\frac{\sin}{\cos}$; $\cot=\frac{\cos}{\sin}$; $\sec=\frac1{\cos}$; $\csc=\frac1{\sin}$ $\dagger$. $\sin2\alpha=2\sin\alpha\cos\alpha$; $\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$; $\tan2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}$ $\dagger$; $\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$; $\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$.\par
+{\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|c|c|}\hline $\alpha$&$0$&$\frac\pi6$&$\frac\pi4$&$\frac\pi3$&$\frac\pi2$\\\hline $\sin$&$0$&$\frac12$&$\frac{\sqrt2}2$&$\frac{\sqrt3}2$&$1$\\ $\cos$&$1$&$\frac{\sqrt3}2$&$\frac{\sqrt2}2$&$\frac12$&$0$\\\hline\end{tabular}}\par
+\textbf{Logaritmi}: $\log_a(xy)=\log_ax+\log_ay$; $\log_a\frac xy=\log_ax-\log_ay$; $\log_ax^\beta=\beta\log_ax$; $a^{\log_ax}=x$ ($x,y>0$) $\dagger$. $\ddag$ per $t\to0$: $\frac{\sin t}t\to1$, $\frac{1-\cos t}{t^2}\to\frac12$, $\frac{e^t-1}t\to1$.
+\end{multicols}
+\endgroup
+\clearpage
+\restoregeometry
+\pagestyle{plain}
+
+\chapter{Formulario completo dagli appunti}
+\textbf{Fonte.} Formule copiate dai sorgenti \LaTeX{} della repository \texttt{MatteoMenichetti/Analisi} (commit \texttt{7ca5be8}, 10 dicembre 2026), la stessa che genera \emph{Analisi.pdf}; il riferimento \textcolor{gray}{[Appunti p.~N]} è \emph{dinamico}: legge la pagina da \texttt{Analisi.aux} (compila prima \texttt{Analisi.tex} e tieni \texttt{Analisi.aux} e le cartelle \texttt{Analisi1/}, \texttt{Analisi2/} accanto a questo file; si aggiorna a ogni ricompilazione; se manca, nessun riferimento). Il PDF qui allegato usa le pagine di \texttt{Analisi\_1.pdf} (24 dicembre 2026). Nel sorgente di ogni blocco, il commento \texttt{\% src:} indica file e riga.\par
+\textbf{Legenda.} \textsuperscript{\dag} = nell'originale c'è un refuso: l'enunciato è riportato com'è, la correzione è nell'\textbf{Errata} (ultimo capitolo). \textsuperscript{\ddag} = contenuto \emph{non} presente negli appunti, aggiunto perché serve per gli esercizi d'esame (in riquadro). Note a piè pagina, etichette e rimandi interni degli appunti sono stati tolti.\par
+\textbf{Struttura.} Parte I: Analisi 1. Parte II: EDO. Parte III: integrali doppi. Parte IV: funzioni di più variabili. Parte V: estremi vincolati. Parte VI: incrocio con i compiti. Errata.
+\bigskip\hrule\bigskip
+\section*{Parte I --- Analisi 1: prerequisiti}
+\subsection*{Esponenziali e logaritmi}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:382
+\begin{definition}[Esponenziale]
+    Fissato $a\in\mathbb R^+\backslash\{1\}$, una funzione esponenziale è definita come segue:
+    \begin{align*}
+        f \colon  \mathbb R & \rightarrow\mathbb R^+.\\
+        x & \mapsto a^x
+    \end{align*}
+\end{definition}
+\apref{def:funzione_esponenziale}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:390
+\begin{property}
+    Le funzioni esponenziali sono:
+    \begin{itemize}
+        \item strettamente crescenti se $a > 1$,
+        \item strettamente decrescenti se $0<a<1$,
+        \item invertibili.
+    \end{itemize}
+\end{property}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:399
+\begin{definition}[Logaritmo]
+    La funzione inversa di un'esponenziale è
+    \begin{equation*}
+        \log_ax\colon \mathbb R^+\rightarrow \mathbb R.
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:406
+\begin{property}
+    \begin{equation*}
+        a^{\log_ax}=x.
+    \end{equation*}
+\end{property}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:415
+\begin{property}[Proprietà dei logaritmi]
+Fissata $a\in\mathbb R^+$ e dati $x,y\in\mathbb R$, allora:
+    \begin{enumerate}
+        \item $\log_a(xy)=\log_a(x)+\log_a(y)$,
+        \item $\log_a\left(\frac{x}{y}\right)=\log_a(x)-\log_a(y)$,
+        \item $\log_a\left(x^\beta\right)=\beta\log_a(x)$, per $\beta\in\mathbb R$,
+        \item $\log_b(x)=\frac{\log_a(x)}{\log_a b}$ con $b\in\mathbb R^+$ e $a\neq1\neq b$,
+        \item $\log_a x$ è strettamente crescente su $\mathbb R^+$ se $a>1$,
+        \item $\log_a x$ è strettamente decrescente su $\mathbb R^+$ se $0<a<1$.
+    \end{enumerate}
+\end{property}
+\errref{1}
+\subsection*{Goniometria}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:680
+\begin{property}[Prima relazione fondamentale della goniometria]
+    Dato che $\sin x$ e $\cos x$ rappresentano, rispettivamente, l'ordinata e l'ascissa del punto della circonferenza goniometrica, vale la \textbf{relazione fondamentale}:
+    \begin{equation*}
+        \cos{x}^2+\sin{x}^2 = 1.
+    \end{equation*}
+\end{property}
+\apref{def:prima_relazione_fondamentale_goniometria}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:687
+\begin{definition}
+    La prima relazione fondamentale della trigonometria permette di esprimere le funzioni seno e coseno come segue:
+    \begin{equation*}
+        \begin{matrix}
+            \cos^2x=1-\sin^2x,\\
+            \sin^2x=1-\cos^2.
+        \end{matrix}
+    \end{equation*}
+\end{definition}
+\apref{eq:prima_relazione_fondamentale_goniometria}
+\errref{2}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:705
+\begin{definition}[Tangente]
+    La funzione tangente è definita come
+    \begin{equation*}
+        \tan x=\frac{\sin x}{\cos x}\colon \mathbb R\backslash\left\{\frac{\pi}{2}+k\pi,\,k\in\mathbb Z\right\}\rightarrow\mathbb R
+    \end{equation*}
+    e rappresenta l'ordinata di un punto $T$ (vedere Figura \text{degli appunti}) descritto dall'angolo $x$ sulla circonferenza goniometrica. 
+\end{definition}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:720
+\begin{definition}[Seconda relazione fondamentale della goniometria]
+La funzione tangente è definita come
+    \begin{equation*}
+        \boldsymbol{\tan x=}\frac{\overline{\rm PQ}}{\overline{\rm OQ}}=\boldsymbol{\frac{\sin x}{\cos x}}.
+    \end{equation*}
+\end{definition}
+\apref{def:seconda_relazione_fondamentale_goniometria}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:792
+\begin{definition}[Cotangente]
+    La funzione
+    \begin{equation*}
+        \cot x = \frac{1}{\tan x}\colon\mathbb R \backslash\{0+k\pi\colon k\in\mathbb N\}\rightarrow\mathbb R
+    \end{equation*}
+    rappresenta l'ascissa del punto $S$ descritto dall'angolo $x$ sulla circonferenza goniometrica.
+\end{definition}
+\errref{3}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:812
+\begin{definition}[Terza relazione fondamentale della goniometria]
+    La funzione cotangente è definita come
+    \begin{equation*}
+        \boldsymbol{\cot x=}\frac{\overline{\rm OQ}}{\overline{\rm PQ}}=\frac{1}{\tan x}=\boldsymbol{\frac{\cos x}{\sin x}}.
+    \end{equation*}
+\end{definition}
+\apref{def:terza_relazione_fondamentale_goniometria}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:821
+\begin{definition}[Quarta relazione fondamentale della trigonometria]
+    La funzione
+    \begin{equation*}
+        \boldsymbol{\sec x=\frac{1}{\cos x}}\colon\mathbb R\backslash\left\{\frac{\pi}{2}+k\pi\right\}\rightarrow\mathbb R
+    \end{equation*}
+    rappresenta l'ascissa di un punto $S$ (vedere Figura \text{degli appunti}) descritto dall'angolo $x$ sulla circonferenza goniometrica.
+\end{definition}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:829
+\begin{definition}[Cosecante]
+    La funzione
+    \begin{equation*}
+        \csc x=\frac{1}{\sin x}\colon\mathbb R\backslash\left\{\frac{\pi}{2}+k\pi\right\}\rightarrow\mathbb R
+    \end{equation*}
+    rappresenta l'ordinata di un punto $C$ (vedere Figura \text{degli appunti}) descritto dall'angolo $x$ sulla circonferenza goniometrica.
+\end{definition}
+\errref{4}
+%% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1156-1183 (figura "Archi associati": punti della circonferenza goniometrica)
+\begin{frag}{Valori notevoli: gradi, radianti, coordinate $(\cos\alpha,\sin\alpha)$ sulla circonferenza goniometrica}
+\begin{center}\renewcommand{\arraystretch}{1.5}\footnotesize
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$\alpha$ & $\cos\alpha$ & $\sin\alpha$ & $\alpha$ & $\cos\alpha$ & $\sin\alpha$ & $\alpha$ & $\cos\alpha$ & $\sin\alpha$ & $\alpha$ & $\cos\alpha$ & $\sin\alpha$\\ \hline
+$0^\circ=0$ & $1$ & $0$ & $30^\circ=\frac{\pi}{6}$ & $\frac{\sqrt3}{2}$ & $\frac12$ & $45^\circ=\frac{\pi}{4}$ & $\frac{\sqrt2}{2}$ & $\frac{\sqrt2}{2}$ & $60^\circ=\frac{\pi}{3}$ & $\frac12$ & $\frac{\sqrt3}{2}$\\ \hline
+$90^\circ=\frac{\pi}{2}$ & $0$ & $1$ & $120^\circ=\frac{2\pi}{3}$ & $-\frac12$ & $\frac{\sqrt3}{2}$ & $135^\circ=\frac{3\pi}{4}$ & $-\frac{\sqrt2}{2}$ & $\frac{\sqrt2}{2}$ & $150^\circ=\frac{5\pi}{6}$ & $-\frac{\sqrt3}{2}$ & $\frac12$\\ \hline
+$180^\circ=\pi$ & $-1$ & $0$ & $210^\circ=\frac{7\pi}{6}$ & $-\frac{\sqrt3}{2}$ & $-\frac12$ & $225^\circ=\frac{5\pi}{4}$ & $-\frac{\sqrt2}{2}$ & $-\frac{\sqrt2}{2}$ & $240^\circ=\frac{4\pi}{3}$ & $-\frac12$ & $-\frac{\sqrt3}{2}$\\ \hline
+$270^\circ=\frac{3\pi}{2}$ & $0$ & $-1$ & $300^\circ=\frac{5\pi}{3}$ & $\frac12$ & $-\frac{\sqrt3}{2}$ & $315^\circ=\frac{7\pi}{4}$ & $\frac{\sqrt2}{2}$ & $-\frac{\sqrt2}{2}$ & $330^\circ=\frac{11\pi}{6}$ & $\frac{\sqrt3}{2}$ & $-\frac12$\\ \hline
+\end{tabular}\end{center}\end{frag}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1345
+\begin{definition}[Formula parametrica di $\sin x$]
+    \begin{equation*}
+        \begin{matrix}
+            \boldsymbol{\sin\alpha}&\boldsymbol =& \sin\left[2\left(\frac{\alpha}{2}\right)\right] &\overset{\text{degli appunti}}{=}& 2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}&\equiv&\frac{2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}}{1}&\overset{}{=}&\frac{2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}}{\sin^2\frac{\alpha}{2}+\cos^2\frac{\alpha}{2}} \\
+            && &\overset{}{=}& \frac{\frac{2\sin\frac{\alpha}{2}\cancel{\cos\frac{\alpha}{2}}}{\cos^{\cancel{2}}\frac{\alpha}{2}}}{\frac{\sin^2\frac{\alpha}{2}+\cos^2\frac{\alpha}{2}}{\cos^2\frac{\alpha}{2}}}&=& \frac{\frac{2\sin\frac{\alpha}{2}}{\cos\frac{\alpha}{2}}}{\frac{\sin^2\frac{\alpha}{2}}{\cos^2\frac{\alpha}{2}}+\frac{\cancel{\cos^2\frac{\alpha}{2}}}{\cancel{\cos^2\frac{\alpha}{2}}}}&=& \boldsymbol{\frac{2\tan\frac{\alpha}{2}}{\tan^2\frac{\alpha}{2}+1}}
+        \end{matrix}
+    \end{equation*}
+\end{definition}
+\apref{eq:formula_parametrica_seno}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1354
+\begin{definition}[Formula parametrica di $\cos x$]
+    \begin{equation*}
+        \begin{matrix}
+            \boldsymbol{\cos\alpha} &=& \cos\left[2\left(\frac{\alpha}{2}\right)\right] &=& \cos^2\frac{\alpha}{2}-\sin^2\frac{\alpha}{2} &\equiv& \frac{\cos^2\frac{\alpha}{2}-\sin^2\frac{\alpha}{2}}{1} \\\\
+            && &=& \frac{\cos^2\frac{\alpha}{2}-\sin^2\frac{\alpha}{2}}{\sin^2\frac{\alpha}{2}+\cos^2\frac{\alpha}{2}} &=& \frac{\frac{\cos^2\frac{\alpha}{2}-\sin^2\frac{\alpha}{2}}{\cos^2\frac{\alpha}{2}}}{\frac{\sin^2\frac{\alpha}{2}+\cos^2\frac{\alpha}{2}}{\cos^2\frac{\alpha}{2}}}&=&\boldsymbol{\frac{1-\tan^2\frac{\alpha}{2}}{1+\tan^2\frac{\alpha}{2}}}
+        \end{matrix}
+    \end{equation*}
+\end{definition}
+\apref{eq:formula_parametrica_coseno}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1387
+\begin{definition}[Formula addizione e sottrazione $\sin x$]
+    \begin{equation*}
+        \sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\sin\beta\cos\alpha.
+    \end{equation*}
+\end{definition}
+\apref{eq:addizione_sottrazione_seno}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1393
+\begin{definition}[Formula addizione e sottrazione $\cos x$]
+    \begin{equation*}
+        \cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta.
+    \end{equation*}
+\end{definition}
+\apref{eq:addizione_sottrazione_coseno}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1399
+\begin{definition}[Formula addizione e sottrazione $\tan x$]
+    \begin{equation*}
+        \tan(\alpha\pm\beta)=\frac{\tan\alpha+\tan\beta}{1\mp\tan\alpha\tan\beta}.
+    \end{equation*}
+\end{definition}
+\apref{eq:addizione_sottrazione_tangente}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1439
+\begin{definition}[Formula duplicazione $\sin x$]
+    \begin{equation*}
+        \sin(2\alpha)=\sin(\alpha+\alpha)=2\sin\alpha\cos\alpha.
+    \end{equation*}
+\end{definition}
+\apref{eq:formula_duplicazione_seno}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1445
+\begin{definition}[Formula duplicazione $\cos x$]
+    \begin{equation*}
+        \cos(2\alpha)=\cos(\alpha+\alpha)=\cos^2\alpha-\sin^2\alpha\overset{}{=}
+        \begin{cases}
+            2\cos^2\alpha-1,\\
+            1-2\sin^2\alpha.
+        \end{cases}
+    \end{equation*}
+\end{definition}
+\apref{def:formula_duplicazione_coseno}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1455
+\begin{definition}[Formula duplicazione $\tan x$]
+    \begin{equation*}
+        \tan(2\alpha)=\tan(\alpha+\alpha)=\frac{\tan\alpha+\tan\alpha}{1-\tan\alpha\tan\alpha}=\frac{2\tan\alpha}{1-\tan\alpha}.
+    \end{equation*}
+\end{definition}
+\errref{5}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1462
+\begin{remark}
+    Sia, dalla Definizione \text{degli appunti}, $\cos(2\alpha)=1-\sin^2\alpha$ allora
+    \begin{equation*}
+        \begin{matrix}
+            \sin^2\alpha=\frac{1-\cos(2\alpha)}{2}\rightarrow\sin\alpha=\pm\sqrt{\frac{1-\cos(2\alpha)}{2}}\\
+            \cos^2\alpha=\frac{1+\cos(2\alpha)}{2}\rightarrow\cos\alpha=\pm\sqrt{\frac{1-\cos(2\alpha)}{2}}
+        \end{matrix}
+    \end{equation*}
+\end{remark}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1474
+\begin{definition}[Per il seno]
+    \begin{equation*}
+        \begin{matrix}
+            \sin(\alpha)+\sin(\beta) &=& 2 \sin\left(\frac{\alpha+\beta}{2}\right)\cdot\cos \left(\frac{\alpha-\beta}{2}\right)\\
+            \sin(\alpha)-\sin(\beta) &=& 2 \cos\left(\frac{\alpha+\beta}{2}\right)\cdot\sin \left(\frac{\alpha-\beta}{2}\right)
+        \end{matrix}
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1483
+\begin{definition}[Per il coseno]
+    \begin{equation*}
+        \begin{matrix}
+            \cos\alpha+\cos\beta &=& 2\cos\left(\frac{\alpha+\beta}{2}\right)\cos\left(\frac{\alpha -\beta}{2}\right)\\
+            \cos\alpha-\cos\beta &=& -2\sin\left(\frac{\alpha+\beta}{2}\right)\sin\left(\frac{\alpha -\beta}{2}\right)
+        \end{matrix}
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1495
+\begin{definition}
+    \begin{equation*}
+        \begin{matrix}
+            \sin\left(\frac{\alpha}{2}\right)&=&\pm\sqrt{\frac{1-\cos\alpha}{2}},\\
+            \cos\left(\frac{\alpha}{2}\right)&=&\pm\sqrt{\frac{1+\cos\alpha}{2}},
+        \end{matrix}
+    \end{equation*}
+    \begin{equation*}
+        \tan\left(\frac{\alpha}{2}\right)=\frac{\sin\frac{\alpha}{2}}{\frac{\cos\alpha}{2}}=\frac{\pm\sqrt{\frac{\-\cos\alpha}{2}}}{\pm\sqrt{\frac{1+\cos\alpha}{2}}}=\pm\sqrt{\frac{1-\cos\alpha}{1+\cos\alpha}}.
+    \end{equation*}
+\end{definition}
+\errref{6}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:1510
+\begin{definition}
+    \begin{equation*}
+        \begin{matrix}
+            \sin\alpha\sin\beta &=& \frac{1}{2}[\cos(\alpha-\beta)-\cos(\alpha+\beta)],\\\\
+            \cos\alpha\cos\beta &=& \frac{1}{2}[\cos(\alpha+\beta)+\cos(\alpha-\beta)],\\\\
+            \sin\alpha\cos\beta &=& \frac{1}{2}[\sin(\alpha+\beta)+\sin(\alpha-\beta)].
+        \end{matrix}
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:977-989
+\begin{frag}{Funzioni goniometriche inverse}
+Le funzioni gonometriche non sono invertibili, ma selezionando un tratto monotono è possibile definirne le funzioni trigonometriche inverse:
+\begin{equation*}
+    \arccos x\colon [-1,1]\rightarrow[0,\pi],
+\end{equation*}
+\begin{equation*}
+    \arcsin x\colon [-1,1]\rightarrow\left[-\frac{\pi}{2},\frac{\pi}{2}\right],
+\end{equation*}
+\begin{equation*}
+    \arctan x\colon \mathbb R\rightarrow\left(-\frac{\pi}{2},\frac{\pi}{2}\right).
+\end{equation*}
+\end{frag}
+% src: Analisi1/Funzioni (cap 1-4)/funzioni_elementari.tex:991
+\begin{definition}
+    \begin{equation*}
+        \begin{matrix}
+            \sin(\arctan x) &=& \frac{x}{\sqrt{1+x^2}}\\\\
+            \cos(\arccos x) &=& \frac{1}{\sqrt{1+x^2}}.
+        \end{matrix}
+    \end{equation*}
+\end{definition}
+\errref{7}
+\subsection*{Limiti notevoli (successioni)}
+% src: Analisi1/Funzioni (cap 1-4)/successioni_numeriche.tex:327
+\begin{proposition}
+    \begin{equation*}
+        \lim_{n\rightarrow+\infty}n^\alpha=
+        \begin{cases}
+            +\infty & \text{se } \alpha>0,\\
+            1 &\text{se } \alpha = 0,\\
+            0 &\text{se } \alpha<0.
+        \end{cases}
+    \end{equation*}
+\end{proposition}
+% src: Analisi1/Funzioni (cap 1-4)/successioni_numeriche.tex:432
+\begin{theorem}
+    La successione $a_n=\left(1+\frac{1}{n}\right)^n$ converge ad $e$, ovvero:
+    \begin{equation*}
+        e = \lim_{n\rightarrow+\infty}\left(1+\frac{1}{n}\right)^n.
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Funzioni (cap 1-4)/successioni_numeriche.tex:449
+\begin{remark}[Limite notevole]
+    Tramite la Proposizione \text{degli appunti}:
+    \begin{equation*}
+        \lim_{n\rightarrow+\infty}\left(1+\frac{x}{n}\right)^{n}=e^x.
+    \end{equation*}
+    Per $x=0$ è un limite facile, per $x\neq 0$ è possibile osservare che
+    \begin{equation*}
+        \left(1+\frac{x}{n}\right)^n=\left[\left(1+\frac{1}{\frac{n}{x}}\right)^{\frac{n}{x}}\right]^x
+    \end{equation*}
+    e quindi, dato che che $\frac{n}{x}$ diverge a $sgn(x)\infty$
+    \begin{equation*}
+        \lim_{n\rightarrow+\infty}\left(1+\frac{1}{\frac{n}{x}}\right)^{\frac{n}{x}}=e.
+    \end{equation*}
+\end{remark}
+% src: Analisi1/Funzioni (cap 1-4)/successioni_numeriche.tex:464
+\begin{remark}[Limite notevole]
+    Dalla Proposizione \text{degli appunti} segue, se $\lim_{n\rightarrow+\infty}a_n=0$ allora
+    \begin{equation*}
+        \boldsymbol{\lim_{n\rightarrow+\infty}\frac{\log(1+a_n)}{a_n}}\overset{}{=}\lim_{n\rightarrow+\infty}\log\left((1+a_n)^{\frac{1}{a_n}}\right)=\log e=\boldsymbol 1.
+    \end{equation*}
+    La successione $\frac{1}{a_n}$ diverge solo se $a_n$ ha segno definitivamente costante. Se questo non vale è necessario considerare la parte negativa e positiva separatamente affichè il risultato rimanga valido.
+\end{remark}
+\apref{eq:limite_notevole_log}
+% src: Analisi1/Funzioni (cap 1-4)/successioni_numeriche.tex:474
+\begin{remark}[Limite notevole]
+    Cambiando la base di, il limite notevole diventa
+    \begin{equation*}        \lim_{n\rightarrow+\infty}\frac{\log_a(1+a_n)}{a_n}=\log_a e.
+    \end{equation*}
+\end{remark}
+% src: Analisi1/Funzioni (cap 1-4)/successioni_numeriche.tex:480
+\begin{remark}
+    Se $\lim_{n\rightarrow+\infty}a_n=0$, allora
+    \begin{equation*}
+        \lim_{n\rightarrow+\infty}\frac{e^{a_n}-1}{a_n}=1
+    \end{equation*}
+\end{remark}
+% src: Analisi1/Funzioni (cap 1-4)/successioni_numeriche.tex:494
+\begin{theorem}
+    Per $a,\,b>1$ e $\alpha>0$ vale
+    \begin{equation*}
+        \lim_{n\rightarrow+\infty}\frac{\log_b n}{n^\alpha}=\lim_{n\rightarrow+\infty}\frac{n^\alpha}{a^n}=\lim_{n\rightarrow+\infty}\frac{a^n}{n!}=\lim_{n\rightarrow+\infty}\frac{n!}{n^n}=0,
+    \end{equation*}
+    ovvero
+    \begin{equation*}
+        \log_b n<n^\alpha<a^n<n!<n^n.
+    \end{equation*}
+\end{theorem}
+\begin{frag}{Limiti notevoli di funzione\integr}
+\emph{Non presenti negli appunti} (gli appunti riportano solo i limiti notevoli delle successioni). Standard, per $x\to0$:
+\[\frac{\sin x}{x}\to1,\qquad \frac{1-\cos x}{x^2}\to\frac12,\qquad \frac{\tan x}{x}\to1,\qquad \frac{e^x-1}{x}\to1,\qquad \frac{\ln(1+x)}{x}\to1.\]
+\end{frag}
+\subsection*{Derivate}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:67
+\begin{theorem}
+    \begin{equation*}
+        \frac{d}{dx}x^n=nx^{n-1}.
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:73
+\begin{theorem}
+    Se $f$ e $g$ sono funzioni derivabili in $x$, allora valgono le seguenti regole di derivazione:
+    \begin{equation*}
+        \frac{d}{dx}(\alpha f+\beta g)(x) = \alpha\frac{df}{dx}(x)+\beta\frac{dg}{dx}(x) \quad\text{\textbf{Linearita'}}
+    \end{equation*}
+    \begin{equation*}
+        \frac{d}{dx}(f\cdot g)(x) = \frac{df}{dx}(x)g(x)+f(x)\frac{dg}{dx}(x)
+              \quad\text{\textbf{Regola di Leibnitz}}
+    \end{equation*}
+    \begin{equation*}
+        \frac{d}{dx}\left(\frac{f}{g}\right)(x)=\frac{\frac{df}{dx}(x)g(x) - f(x)\frac{dg}{dx}(x)}{g^2(x)}
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:97
+\begin{theorem}
+    Sia $g$ una funzione funzione derivabile in $x$ e $f$ derivabile in $g(x)$. La funzione $f\circ g$ è derivabile in $x$ e
+    \begin{equation*}
+        \frac{d}{dx}[f(g(x))]=f'(g(x))\cdot g'(x).
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:114
+\begin{theorem}
+    Sia $f$ una funzione continua e strettamente monotona in $(a,b)$. Se $f$ è derivabile in $x\in(a,b)$ e $f'(x)\neq 0$, allora $f^{-1}$ è derivabile in $y=f(x)$ e
+    \begin{equation*}
+        Df^{-1}(y)=\frac{1}{f'(x)}=\frac{1}{f'(f^{-1}(y))}.
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:122-134
+\begin{frag}{Derivate note}
+\begin{equation*}
+    \begin{matrix}
+        D(\tan x) &=& \frac{1}{\cos^2x} &=& \tan^2x+1\\\\
+        D(\sin x) &=& \cos x\\\\
+        D(\cos x) &=& -\sin x\\\\
+        D(\ln{|x|}) &=& \frac{1}{x}\\\\
+        D(\log_b{|x|}) &=& \frac{1}{x\ln b} && \text{per } b>0,\, b\neq 1\\\\
+        D(a^x) &=& a^x\ln a && \text{per } a>0\\\\
+        D(|x|) &=& \frac{x}{|x|}\\\\
+        D(x^n) &=& nx^{n-1}
+    \end{matrix}
+\end{equation*}
+
+\end{frag}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:144-146
+\begin{frag}{Derivata dell'arcotangente (esempio degli appunti)}
+    \begin{equation*}
+        D\arctan y=\frac{1}{1+\tan^2 y}=\frac{1}{1+y^2}.
+    \end{equation*}
+\end{frag}
+\subsection*{Massimi, minimi e teoremi sulle derivate (una variabile)}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:150
+\begin{definition}[Punto di massimo$\backslash$minimo relativo]
+    Sia $f$ definita in $[a,b]$. $x_0\in[a,b]$ è un punto di massimo relativo per $f$ in $[a,b]$ se
+    \begin{equation*}
+        \exists\delta>0\colon f(x_0)\underset{(\leq)}{\geq} f(x)\;\forall x\in[a,b] \text{ con } |x-x_0|<\delta.
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:164
+\begin{theorem}[Fermat]
+    Sia $f$ definita in $[a,b]$ e sia $\boldsymbol{x_0}\in(a,b)$ un \textbf{punto di massimo (o minimo) relativo}. \textbf{Se} $\boldsymbol f$ \textbf{è derivabile in} $\boldsymbol{x_0}$, allora $\boldsymbol{f'(x_0)=0}$.
+\end{theorem}
+\apref{th:fermat_an1}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:185
+\begin{theorem}[Lagrange]
+    Sia $f$ continua in $[a,b]$ e derivabile in $(a,b)$. Esiste $x_0\in(a,b)$ tale che
+    \begin{equation*}
+        f'(x_0)=\frac{f(b)-f(a)}{b-a}
+    \end{equation*}
+\end{theorem}
+\apref{th:lagrange_analisi1}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:223
+\begin{theorem}[di de l'Hôpital]
+    Siano $-\infty\leq a<b\leq +\infty$ e $f,g$ funzioni derivabili in $(a,b)$. Supposto che per $c\in(a,b)$ valga
+    \begin{equation*}
+        \lim_{x\rightarrow c^+}f(x)=0=\lim_{x\rightarrow c^+}g(x)
+    \end{equation*}
+    e
+    \begin{equation*}
+        g'(x)\neq 0\quad\forall x\in(a,b)\backslash c.
+    \end{equation*}
+    \textbf{Se esiste}
+    \begin{equation*}
+        \lim_{x\rightarrow c^+}\frac{f'(x)}{g'(x)}
+    \end{equation*}
+    \textbf{allora}
+    \begin{equation*}
+        \lim_{x\rightarrow c^+}\frac{f(x)}{g(x)}=\lim_{x\rightarrow c^+}\frac{f'(x)}{g'(x)}.
+    \end{equation*}
+\end{theorem}
+\apref{th:de_hopital}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:268
+\begin{theorem}[Criterio di monotonia per funzioni derivabili]
+    Sia $f$ continua in $[a,b]$ e derivabile in $(a,b)$. Allora
+    \begin{equation*}
+        \begin{matrix}
+            f'(x)\geq 0 &\forall x\in(a,b)& \iff & f \text{ è crescente in } [a,b],\\
+            f'(x)\leq 0 &\forall x\in(a,b)& \iff & f \text{ è decrescente in } [a,b].
+        \end{matrix}
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:333
+\begin{theorem}[Condizione necessaria per un estremo locale]
+    Sia $x_0$ un punto di minimo locale interno al dominio di $f$. Allora
+    \begin{equation*}
+        f'(x_0)=0\quad\text{ e }f''(x_0)\geq 0.
+    \end{equation*}
+    $x_0$ è un punto di minimo locale interno al dominio di $f$ se
+    \begin{equation*}
+        f'(x_0)=0\quad\text{ e }f''(x_0)\leq 0.
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:344
+\begin{theorem}[Condizione sufficiente per un estremo locale]
+    Sia $x_0$ un punto di minimo locale interno al dominio di $f$. Allora
+    \begin{equation*}
+        f'(x_0)=0\quad\text{ e }f''(x) > 0.
+    \end{equation*}
+    $x_0$ è un punto di minimo locale interno al dominio di $f$ se
+    \begin{equation*}
+        f'(x_0)=0\quad\text{ e }f''(x) < 0.
+    \end{equation*}
+\end{theorem}
+% src: Analisi1/Calcolo Differenziale/calcolo_differenziale.tex:355
+\begin{theorem}[Condizione sufficiente per un estremo locale]
+    Sia $x_0$ un punto di minimo locale interno al dominio di $f$. Se
+    \begin{equation*}
+        f'(x_0)=f''(x_0)=\hdots=f^{(k-1)}(x_0)=0 \text{ e } f^{(k)}(x_0)\neq 0,
+    \end{equation*}
+    allora
+    \begin{itemize}
+        \item se $k$ è pari e $f^{(k)}(x_0)>0$, $x_0$ è un punto di minimo locale,
+        \item se $k$ è pari e $f^{(k)}(x_0)<0$, $x_0$ è un punto di massimo locale,
+        \item se $k$ è dispari e $x_0$ non è un punto di estremo locale,
+    \end{itemize}
+\end{theorem}
+\subsection*{Integrali indefiniti}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:24
+\begin{property}[Linearità dell'integrale indefinito]
+    Definite opportune $f$ e $g$, dalla linearità della somma di derivate 
+    \begin{equation*}
+        (\alpha F(x)+\beta G(x))'=\alpha F'(x)+\beta G'(x),
+    \end{equation*}
+    è ottenuto che
+    \begin{equation*}
+        \int(\alpha f(x)+\beta g(x)) \; dx = \alpha \int f(x)dx +\beta \int g(x) \; dx.
+    \end{equation*}
+\end{property}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:61
+\begin{definition}[Formula di integrazione per parti]
+    Definite $F$ e $G$ in modo opportuno,
+    \begin{equation*}
+        \int  F'(x)G(x) \; dx=F(x)G(x) - \int F(x)G'(x)dx.
+    \end{equation*}
+\end{definition}
+\apref{eq:formula_integrazione_parti}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:106
+\begin{definition}[Formula di integrazione per parti]
+    \begin{equation*}
+        \int f(g(t))g'(t)\, dt= \int f(x)\, dx \text{ con } x=g(t),\, g'(t)\, dt=dx.
+    \end{equation*}
+\end{definition}
+\errref{8}
+\begin{frag}{Integrali immediati\integr}
+\emph{Non presenti negli appunti come tabella} (si ottengono invertendo le \emph{Derivate note}). Con $c\in\mathbb R$:
+\[\int x^n\,dx=\frac{x^{n+1}}{n+1}+c\ (n\neq-1),\ \int\frac1x\,dx=\ln|x|+c,\ \int e^x\,dx=e^x+c,\ \int a^x\,dx=\frac{a^x}{\ln a}+c,\]
+\[\int\sin x\,dx=-\cos x+c,\ \int\cos x\,dx=\sin x+c,\ \int\frac{dx}{\cos^2x}=\tan x+c.\]
+\end{frag}
+\begin{frag}{Integrali fondamentali (Appunti, cap.~3)\textsuperscript{\dag}}
+\[\int\frac{h'(x)}{1+[h(x)]^2}\,dx=\arctan\big(h(x)\big)+c,\qquad\int\frac{1}{\sqrt{1-x^2}}\,dx=\arcsin(x)+c.\]
+\end{frag}
+\errref{9}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:154
+\begin{proposition}
+    Data con numeratore di grado inferiore al grado del denominatore esistono unici i polinomi $\alpha(x)$ e $r(x)$ tali che
+    \begin{equation*}
+        P(x) =  \alpha(x) Q(x) + r(x),
+    \end{equation*}
+    con
+    \begin{center}
+        grado($r(x)$) $<$ grado($Q(x)$).
+    \end{center}
+\end{proposition}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:165
+\begin{remark}
+    Siano $P(x)$ e $Q(x)$ due polinomi, allora
+    \begin{equation*}
+        \frac{P(x)}{Q(x)}=\alpha(x)+\frac{r(x)}{Q(x)},
+    \end{equation*}
+    quindi segue
+    \begin{equation*}
+        \int \frac{P(x)}{Q(x)} = \int\alpha(x)\, dx + \int\frac{r(x)}{Q(x)} dx,
+    \end{equation*}
+    dove di $\alpha(x)$ sappiamo calcolare la primitiva.
+\end{remark}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:236
+\begin{definition}[Elementare 1]
+    \begin{equation*}
+        \int\frac{1}{ax+b}\, dx= \frac{1}{a}\ln|ax+b|+c.
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:242
+\begin{definition}[Elementare 2]
+    \textbf{Sia} $\boldsymbol{x^2+bx+c}$ un polinomio di secondo grado \textbf{con} $\boldsymbol{\Delta<0}$, allora
+    \begin{equation*}
+        \int\frac{1}{x^2+bx+c}\,dx = \frac{2}{\sqrt{-\Delta}}\arctan\left(\frac{2x+b}{\sqrt{-\Delta}}\right)+ c.
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:249
+\begin{definition}[Elementare 3]
+    \begin{equation*}
+        \int\frac{2x+b}{x^2+bx+c}\, dx=\ln|x^2+bx+c| + C,
+    \end{equation*}
+    vale qualsiasi sia il valore di $\Delta$.
+\end{definition}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:256
+\begin{definition}[Elementare 4]
+    Con $n>1$ (se $n=1$ è il caso elementare 1)
+    \begin{equation*}
+        \int\frac{1}{(x-x_0)^n}\, dx=[t=x-x_0,\,  dt=dx]=\int\frac{1}{t^n}\, dt\overset{}{=}\frac{1}{(n-1)(x-x_0)^{n-1}}+c.
+    \end{equation*}
+\end{definition}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:271-290
+\begin{frag}{Fratti semplici: $\frac{px+q}{x^2+bx+c}$ con $\Delta>0$ \cor}
+\paragraph{Caso $\Delta
+>0$:} Se il denominatore ha $\Delta>0$ allora esistono $A$ e $B$ tali che
+\begin{equation*}
+    \frac{px+q}{x^2+bx+c} = \frac{px+q}{(x-x_1)(x-x_2)} = \frac{A}{(x-x_1)} + \frac{B}{(x-x_2)}
+\end{equation*}
+e quindi
+\begin{equation*}
+    \boldsymbol{\int\frac{px+q}{(x-x_1)(x-x_2)}\,dx =} A\int\frac{1}{(x-x_1)}\,dx + B\int\frac{1}{(x-x_2)}\,dx =\boldsymbol{A\ln|x-x_1|+B\ln|x-x_2|+C.}
+\end{equation*}
+Da
+\begin{equation*}
+    \frac{A}{(x-x_1)} + \frac{B}{(x-x_2)}=\frac{A(x-x_2)+B(x-x_1)}{(x-x_1)(x-x_2)}\overset{}{=}\boldsymbol{\frac{(A+B)x+(-Ax_2-Bx_1)}{(x-x_1)(x-x_2)}},
+\end{equation*}
+$A$ e $B$ sono trovati risolvendo il seguente sistema:
+\begin{equation*}
+    \begin{cases}
+        A+B &= p\\
+        -Ax_1-Bx_2 &= q
+    \end{cases}
+\end{equation*}
+\end{frag}
+\errref{10}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:292-310
+\begin{frag}{Fratti semplici: $\frac{px+q}{x^2+bx+c}$ con $\Delta<0$}
+\paragraph{Caso $\Delta<0$:} Se il denominatore non può essere scomposto allora esistono $A$ e $B$ tali che
+\begin{equation*}
+    \frac{px+q}{x^2+bx+c}= \frac{A(2x+b)}{x^2+bx+c} + \frac{B}{x^2+bx+c}.
+\end{equation*}
+Quindi
+\begin{equation*}
+    \boldsymbol{\int\frac{px+q}{x^2+bx+c}=}A\int\frac{2x+b}{x^2+bx+c}\,dx + B\int\frac{1}{x^2+bx+c}\, dx = \boldsymbol{A\ln(x^2+bx+c)+\frac{2B}{\sqrt{-\Delta}}\arctan\left(\frac{2x+b}{\sqrt{-\Delta}}\right)+C.}
+\end{equation*}
+Da
+\begin{equation*}
+    \frac{A(2x+b)}{x^2+bx+c} + \frac{B}{x^2+bx+c} = \frac{2Ax +(bA+B)}{x^2+bx+c},
+\end{equation*}
+$A$ e $B$ sono trovati risolvendo il seguente sistema:
+\begin{equation*}
+    \begin{cases}
+        2A &= p\\
+        bA + B &= q
+    \end{cases}
+\end{equation*}
+\end{frag}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:312-330
+\begin{frag}{Fratti semplici: $\frac{px+q}{x^2+bx+c}$ con $\Delta=0$}
+\paragraph{Caso $\Delta=0$:} In questo caso il denominatore ha radice doppia, allora esistono $A$ e $B$ tali che
+\begin{equation*}
+    \boldsymbol{\frac{px+q}{x^2+bx+c}} = \frac{px+q}{(x-x_1)^2} = \frac{A}{(x-x_1)} + \frac{B}{(x-x_1)^2} = \boldsymbol{\frac{A(x-x_1)+B}{(x-x_1)^2}},
+\end{equation*}
+quindi
+\begin{equation*}
+    \int\frac{px+q}{x^2+bx+c}\,dx = A\ln|x-x_1| - \frac{B}{(x-x_1)}+C.
+\end{equation*}
+Da
+\begin{equation*}
+    \frac{A(x-x_1)+B}{(x-x_1)^2} = \frac{Ax -Ax_1 + B}{(x-x_1)^2}
+\end{equation*}
+$A$ e $B$ sono trovati risolvendo il seguente sistema:
+\begin{equation*}
+    \begin{cases}
+        A &= p\\
+        -Ax_1 + B &=q
+    \end{cases}
+\end{equation*}
+\end{frag}
+% src: Analisi1/Calcolo Integrale/integrali_indefiniti.tex:333-352
+\begin{frag}{Denominatore di grado maggiore di 2}
+È comunque utilizzato il metodo dei fratti semplici. Quindi è necessario fattorizzare il denominatore in polinomi di primo e secondo grado irriducibili, dove ad ogni ad ogni fattore del denominatore corrisponde un numero di fratti semplici pari al grado del denominatore stesso. Ovvero: se il grado del denominatore è $N$, saranno presenti $N$ fratti semplici e $N$ costanti da determinare.\\
+Se gli esponenti di secondo grado irriducibili hanno esponente 1 e non piu' alto  è possibile decomporre la frazione in somma di frazioni della seguente forma:
+\begin{itemize}
+    \item per ogni fattore di primo grado $x-x_0$ è necessario inserire un addendo del tipo
+    \begin{equation*}
+        \frac{A}{x-x_0},
+    \end{equation*}
+    \item per ogni fattore potenza di un fattore di primo grado $(x-x_1)^n$ è necessario inserire $n$ addendi (ovvero fratti semplici) del tipo
+    \begin{equation*}
+        \frac{B_k}{(x-x_1)^k},\quad k=1,\hdots n,
+    \end{equation*}
+    \item per ogni fattore di secondo grado irriducibile $x^2+bx+c$ semplice è necessario inserire due fratti semplici: una derivata logaritmica
+    \begin{equation*}
+        \frac{C(2x+b)}{x^2+bx+c}
+    \end{equation*}
+    ed un termine
+    \begin{equation*}
+        \frac{D}{x^2+bx+c}.
+    \end{equation*}
+\end{itemize}
+\end{frag}
+\section*{Parte II --- Equazioni differenziali ordinarie (esercizio 1)}
+\subsection*{Struttura delle soluzioni}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:139
+\begin{theorem}[Rappresentazione dell'integrale generale di una EDO lineare]
+    L'integrale generale di una EDO lineare di ordine $n$ definita su $I$ del tipo è dato dalla somma dell'integrale generale della sua omogenea associata del tipo ed una curva integrale della non omogenea  del tipo, ovvero:
+    \begin{equation*}
+        y(x)=z(x)+\overline{y}(x),\quad x\in(a,b),
+    \end{equation*}
+    dove $y(x)$ è una soluzione qualsiasi della EDO lineare di ordine $n$ , $z(x)$ è una soluzione qualsiasi della EDO lineare omogenea associata di ordine $n$ e $\overline{y}(x)$ una soluzione particolare e nota della EDO lineare di ordine $n$. 
+\end{theorem} 
+\apref{th:rappresentazione_integrale_generale_EDO_lineare}
+\subsection*{Lineari del 1\textdegree{} ordine}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:213
+\begin{definition}[EDO lineare omogenea del primo ordine in forma normale]
+    Una EDO lineare omogenea di primo ordine in forma normale è della forma
+    \begin{equation*}
+        y'(x)+a(x)y(x)=0,\quad x\in[a,b].
+    \end{equation*}
+\end{definition}
+\apref{eq:EDO_lineare_omogenea_primo_ordine_forma_normale}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:220
+\begin{definition}[EDO lineare non omogenea in forma normale di primo ordine]
+    Una EDO lineare non omogenea in forma normale di primo ordine è della forma
+    \begin{equation*}
+        y'(x)+a(x)y(x)=f(x),\quad x\in[a, b].
+    \end{equation*}
+\end{definition}
+\apref{eq:EDO_lineare_non_omogenea_primo_ordine_forma_normale}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:228
+\begin{theorem}[Integrale generale delle equazioni lineari omogenee del primo ordine]
+    L'integrale generale di una equazione lineare omogenea di primo ordine in forma normale è del tipo
+    \begin{equation*}
+        \boldsymbol{y(x)=}y(x,c)=ce^{-A(x)}=\boldsymbol{ce^{-\int a(x)\, dx}},\quad c\in\mathbb R.
+    \end{equation*}
+\end{theorem}
+\apref{eq:integrale_generale_EDO_lineare_omogonea_primo_ordine}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:299
+\begin{definition}[Integrale particolare delle equazioni lineari non omogenee del primo ordine]
+    \begin{equation*}
+        \overline{y}(x)=e^{-A(x)}\int e^{A(x)} f(x)\, dx.
+    \end{equation*}
+\end{definition}
+\apref{eq:integrale_particolare_EDO_completa}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:306
+\begin{definition}[Integrale generale EDO lineare del primo ordine in forma normale]
+    L'integrale generale della EDO lineare completa di primo ordine in forma normale del tipo è definito come
+    \begin{equation*}
+        \boldsymbol{y(x)}=y(x,c)=ce^{-A(x)}+e^{-A(x)}\int e^{A(x)}f(x)\, dx = \boldsymbol{e^{-A(x)}\left(c + \int e^{A(x)}f(x)\, dx\right)}.
+    \end{equation*}
+\end{definition}
+\apref{eq:integrale_generale_EDO_lineare_non_omogonea_primo_ordine}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:456
+\begin{definition}[Problema di Cauchy per EDO di $1^\circ$ ordine a coefficienti costanti]
+    Sia il problema di Cauchy 
+    \begin{equation*}
+        \begin{cases}
+            y'(x) + a(x)f(x)&=f(x)\quad\text{ EDO lineare di ordine 1 con $a,f\in C^0(I)$}\\
+            y(x_0)&=y_0
+        \end{cases}
+    \end{equation*}
+    dove $y(x_0)=y_0$ è l'unica condizione iniziale, questo ha soluzione unica definita come
+    \begin{equation*}
+        \boldsymbol{y(x)} = y_0 \cdot e^{-A(x)} + e^{-A(x)} \, \int_{x_0}^x e^{A(\tau)}f(\tau) \, d\tau = \boldsymbol{y_0 \cdot e^{-\int_{x_0}^x a(\tau)\, d\tau} + e^{-\int_{x_0}^x a(\tau)\, d\tau} \int_{x_0}^x e^{\int_{x_0}^s a(\tau)\, ds} f(s)\, ds}.
+    \end{equation*}
+\end{definition}
+\apref{eq:problema_cauchy_edo_primo_ordine_coeff_costanti}
+\errref{11}
+\subsection*{A variabili separabili}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:680
+\begin{definition}[EDO al primo ordine in forma normale a variabili separabili]
+     Una EDO del primo ordine in forma normale è detta a variabili separabili se è della forma
+    \begin{equation*}
+        y'(x) = f(x) g(y(x)),
+    \end{equation*}
+    dove $f:I\subseteq \mathbb R\rightarrow\mathbb R,\, g: J\subseteq\mathbb R\rightarrow\mathbb R$.
+\end{definition}
+\apref{eq:EDO_primo_ordine_forma_normale_variabili_separabili}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:692
+\begin{remark}
+    Una EDO lineare del primo ordine omogenea in forma normale, ovvero del tipo
+    \begin{equation*}
+        y'(x) + a(x) y(x) = 0,
+    \end{equation*}
+    è a variabili separabili.
+\end{remark}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:702
+\begin{alg}[Separazione delle variabili]
+\begin{enumerate}
+		\item Determinare eventuali $\bar y\in\mathbb R$ per cui $g(\bar y)=0$, dove
+		\begin{equation*}
+			y(x)\equiv \bar y,
+		\end{equation*}
+		è la soluzione del problema . Inoltre, sono dette soluzioni singolari (o anche particolari) della EDO.
+		\item Considerando $y\neq\bar y$, è possibile separare le variabili dividendo per $g(y)$ la EDO (dove $g(y)\neq 0$ dato che $y\neq \bar y$, radice di $g$), ovvero
+		\begin{equation*}
+			\frac{y'(x)}{g(y(x))} = \frac{f(x) \cancel{g(y(x))}}{\cancel{g(y(x))}} = f(x),
+		\end{equation*}
+		Da questa sono ottenute le soluzioni integrando rispetto ad $x$ ambo i membri, ovvero
+		\begin{equation*}
+			\int\frac{y'(x)}{g(y(x))}dx=\int f(x)dx,
+		\end{equation*}
+		dalle quali, ponendo $y=y(x)$ (cambiamento di variabile) e $dy = y'(x)dx$, è ottenuto
+		\begin{equation*}
+			\int \frac{1}{g(y)}dy = \int f(x)dx.
+		\end{equation*}
+		Siano $G$ e $F$ primitive di $\frac{1}{g}$ e $f$, è ottenuto
+		\begin{equation*}
+			G(y(x)) = F(x) + c.
+		\end{equation*}
+		\item Esplicitando $y(x)$ è trovata la soluzione del problema. Se $G$ è invertibile si ha (la soluzione in forma implicita)
+		\begin{equation*}
+			y(x) = G^{-1}(x) [F(x) + c].
+		\end{equation*}
+	\end{enumerate}
+\end{alg}
+\apref{alg:separazione_variabili}
+\subsection*{Lineari del 2\textdegree{} ordine a coefficienti costanti}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:1157
+\begin{definition}[EDO lineare del secondo ordine completa a coefficienti costanti]
+	Una EDO lineare del secondo ordine completa è a coefficienti costanti se della forma
+	\begin{equation*}
+		a y'' + by' + cy =  f(x),\quad a,b,c\in\mathbb{R},\quad a\neq 0,
+	\end{equation*}
+	dove $a=a_0(x), b=a_1(x), c=a_2(x)\in C^0(I)$ funzioni costanti e $f(x)\in C^0(I)$, con $I\subseteq\mathbb{R}$ intervallo.
+\end{definition}
+\apref{eq:edo_lineare_secondo_ordine_coefficienti_costanti}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:1165
+\begin{definition}[EDO lineare del secondo ordine omogenea a coefficienti costanti]
+	Una EDO lineare del secondo ordine omogenea associata a è a coefficienti costanti se della forma
+	\begin{equation*}
+		a y'' + by' + cy =  0,\quad a,b,c\in\mathbb{R},\quad a\neq 0,
+	\end{equation*}
+	dove $a=a_0(x), b=a_1(x), c=a_2(x)\in C^0(I)$ funzioni costanti, con $I\subseteq\mathbb{R}$ intervallo.
+\end{definition}
+\apref{eq:edo_lineare_secondo_ordine_omogenea_coefficienti_costanti}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:1216
+\begin{proposition}
+	\begin{equation*}
+		z(x)=e^{\lambda x}\text{ è soluzione (reale o complessa) di} \iff \lambda \text{ è radice (zero) di } p(\lambda).
+	\end{equation*}
+	($p(\lambda)=0$ è)
+\end{proposition}.
+\apref{prop:e^lambdax_soluzione_omogenea_secondo_grado_lineare}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:1238-1277
+\begin{frag}{Soluzioni dell'omogenea $ay''+by'+cy=0$ nei tre casi del discriminante \cor}
+\begin{equation*}
+	p(\lambda) = a\lambda^2 + b\lambda + c = 0,
+\end{equation*}
+e date le due radici
+\begin{equation*}
+	\lambda_{1,2}=\frac{-b\pm\sqrt{\Delta}}{2a}\quad \text{(zeri del polinomio caratteristico)},
+\end{equation*}
+sono distinti i tre seguenti casi dove le soluzioni della EDO lineare omogenea di secondo ordine a coefficienti costanti:
+\begin{enumerate}
+	\item \textbf{Caso} $\boldsymbol{\Delta>0}$:
+	\begin{equation*}
+		y_1(x) = e^{\lambda_1 x},\, y_2(x) = e^{\lambda_2 x},\quad \lambda_1,\lambda_2\in\mathbb{R}\text{ e } \lambda_1\neq\lambda_2,
+	\end{equation*}
+	quindi l'integrale generale di è
+	\begin{equation*}
+		\boldsymbol{z(x)} = c_1 (x)y_1(x)+ c_2y_2(x) = \boldsymbol{c_1 e^{\lambda_1 x} + c_2 e^{\lambda_2 x}}.
+	\end{equation*}
+	\item \textbf{Caso} $\boldsymbol{\Delta = 0}$:
+	\begin{equation*}
+		y_1(x) = e^{\lambda x},\, y_2(x)=x e^{\lambda x},\quad \lambda_1=\lambda_2=\lambda=\frac{-b}{2a}\in\mathbb{R},
+	\end{equation*}
+	quindi l'integrale generale di è
+	\begin{equation*}
+		\boldsymbol{z(x) = e^{\lambda x}(c_1+c_2 x)}, 
+	\end{equation*}
+	\item \textbf{Caso} $\boldsymbol{\Delta<0}$:
+	\begin{equation*}
+		y_1(x) = e^{\alpha x}\cos\beta x\in\mathbb{R},\quad y_2(x) = e^{\alpha x} \sin\beta x\in\mathbb{R},\quad \lambda_{1,2}=\alpha \pm i \beta\in\mathbb{C},
+	\end{equation*}
+	dove
+	\begin{itemize}
+		\item $\lambda_1,\lambda_2$ soluzioni complesse coniugate del polinomio caratteristico, con $i=\sqrt{-1}$,
+		\item $\alpha = -\frac{b}{2a}, \beta\overset{}{=}\frac{\sqrt{4ac-b^2}}{2a}\in\mathbb{R}$, parte reale dei coefficienti immaginari nei complessi con $\beta>0$ se $a>0$,
+		\item (Non ufficiale) $y_1$ e $y_2$ sono soluzioni reali dell'omogenea. (Mi immagino quanto segue:) Sono state considerate le soluzioni reali per comodità, in quanto equivalenti alle soluzioni immaginarie.
+	\end{itemize}
+	In questo caso l'integrale generale di è
+	\begin{equation*}
+		\boldsymbol{z(x) = e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)}.
+	\end{equation*}
+\end{enumerate}
+\end{frag}
+\apref{eq:soluzioni_omogenea_secondo_grado_delta_negativa}
+\errref{12}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:1282
+\begin{theorem}[Integrale generale EDO lineare omogenea di secondo grado a coeficienti costanti]
+	L'integrale generale della EDO lineare omogenea di secondo grado a coefficienti costanti è data da
+	\begin{equation*}
+		z(x,c_1,c_2) = c_1y_1(x) + c_2y_2(x),\quad \text{ al variare dei coefficienti } c_1,c_2\in\mathbb{R},
+	\end{equation*}
+	dove $y_1(x)$ e $y_2(x)$ sono determinate come, o.
+\end{theorem}
+\apref{eq:integrale_generale_edo_lineare_secondo_ordine_omogenea_coefficienti_costanti}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:1593-1647
+\begin{frag}{Soluzione particolare: metodo di somiglianza \cor}
+\paragraph{Come fare?} Sia una EDO lineare del secondo ordine a coefficienti costanti del tipo
+\begin{equation*}
+	ay''(x) + by'(x) + c y(x) = f(x),\quad x\in I,
+\end{equation*}
+è necessario distinguere i seguenti casi:
+\begin{enumerate}
+	\item se $f(x)$ è un polinomio di grado $n$ allora la soluzione particolare sarà del tipo
+	\begin{equation*}
+		 \bar y(x)=A_n x^{n_1} + A_{n_1-1} x^{n_1-1} + \hdots + A_0,
+	\end{equation*}
+	dove
+	\begin{itemize}
+		\item $n_1=n$ se $a,b,c\neq0$,
+		\item $n_1 = n+1$ se $c=0$,
+		\item $n_1 = n + 2$ se $b=c=0$.
+	\end{itemize}
+	Per determinare $A_0,\, \hdots,\, A_n$ è necessario derivare due volte $\bar y(x)$, sostituire le derivate in e risolvere il sistema con $n$ equazioni divise in base al grado della $x$ di afferenza. Ad esempio: se sostituendo le derivate nella EDO è ottenuta l'espressione
+	\begin{equation*}
+		8A + 16(Ax + B) = 3x-2,
+	\end{equation*}
+	allora il sistema da risolvere sarà
+	\begin{equation*}
+		\begin{cases}
+			16 A = 3\\
+			8 A + 16 B = -2
+		\end{cases}
+	\end{equation*}
+	\item se $f(x) = Ae^{\lambda x}$ allora la soluzione particolare sarà del tipo
+	\begin{equation*}
+		\bar y(x) = c\, e^{\lambda x},
+	\end{equation*}
+	con $c$ da determinare, dove
+	\begin{itemize}
+		\item se $\lambda$ è una radice del polinomio caratteristico $p(\lambda)$ allora $\bar y(x)=cx^me^{\lambda x}$, dove $m$ è la molteplicità della radice del polinomio $\lambda$. 
+	\end{itemize}
+	\item se $f(x) = A \cos(\omega x) + B\sin(\omega x)$ allora la soluzione è del tipo
+	\begin{equation*}
+		\bar y = c_1 \cos(\omega x) + c_2 \sin(\omega x),
+	\end{equation*}
+	dove $c_1$ e $c_2$ sono da determinare. In generale i due addendi di $\bar y(x)$ sono sempre presenti anche se in $f(x)$ non lo sono.
+	\item se $f(x) = e^{\lambda x}\;[A \cos(\omega x) + B\sin(\omega x)]$ allora la soluzione è del tipo
+	\begin{equation*}
+		\bar y = e^{\lambda x}(c_1 \cos(\omega x) + c_2 \sin(\omega x)),
+	\end{equation*}
+	dove $c_1$ e $c_2$ sono da determinare.
+	\item se $f(x)=e^{\lambda x} p(x)$, con $p(x)$ polinomio di grado $n$ allora la soluzione sarà della forma
+	\begin{equation*}
+		\bar y(x) = e^{\lambda x} q(x),
+	\end{equation*}
+	con $q(x) = a_nx^n+\hdots + a_0$, dove $a_0,\hdots, a_n$ sono da determinare e se $\lambda$ è radice del polinomio caratteristico allora $q(x)$ sarà di grado $n+1$.
+\end{enumerate}
+\end{frag}
+\apref{eq:edo_metodo_verosomiglianza}
+\errref{13}
+\begin{frag}{Termine noto trigonometrico in risonanza\integr}
+\emph{Non presente negli appunti} (che trattano la risonanza solo per l'esponenziale): se $f(x)=A\cos\omega x+B\sin\omega x$ e $\pm i\omega$ sono radici del polinomio caratteristico (ossia $\Delta<0$, $\alpha=0$, $\beta=\omega$), la soluzione particolare va cercata come $\bar y=x\,(c_1\cos\omega x+c_2\sin\omega x)$.
+\end{frag}
+% src: Analisi2/equazioni_differenziali_ordinarie/EDO.tex:1651-1700
+\begin{frag}{Variazione delle costanti: forma e sistema}
+Il metodo per variazioni delle costanti ha la soluzione particolare e nota della EDO lineare di ordine 2 a coefficienti costanti della forma
+\begin{equation*}
+	\bar{y}(x) = c_1(x) y_1(x) + c_2(x) y_2(x),\quad x\in I=[a,b],
+\end{equation*}
+dove $c_1,c_2\in C^2(I)$ sono da determinare.
+\begin{equation*}
+	c_1'(x)y_1(x) + c_2'(x) y_2(x) = 0,
+\end{equation*}
+è ottenuto
+\begin{equation*}
+	c_1'(x) y_1'(x) + c_2'(x) y_2'(x) = \frac{f(x)}{a}.
+\end{equation*}
+\end{frag}
+\apref{eq:soluzione_particolare_edo_secondo_ordine_non_omogenea_variazione_costanti}
+\section*{Parte III --- Integrali doppi (esercizio 2)}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:183
+\begin{definition}[Funzione Riemann integrabile su un rettangolo]
+	Una funzione $f:R=[a,b]\times [c,d]\rightarrow\mathbb{R}$ \textbf{\ul{limitata}} si dice integrabile secondo Riemann (e si scrive $f\in \mathscrsfs{R}(R)$) se
+	\begin{equation*}
+		\underset{D}{\sup} \, s(f,D) = \underset{D}{\inf} S(f,D),
+	\end{equation*}
+	dove tale valore comune (un numero reale) è detto integrale (secondo Riemann) di $f$ sul rettangolo $R$.
+\end{definition}
+\apref{eq:valore_intefrale_riemann}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:325
+\begin{theorem}
+	\textbf{Se $\boldsymbol f$ è continua in $\boldsymbol{R = [a, b]\times [c, d]}$ allora è Riemann integrabile.}
+\end{theorem}
+\apref{th:funzione_continua_integrabile}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:347
+\begin{theorem}[Formula di riduzione]
+	Sia $f:R=[a,b]\times[c,d]\rightarrow\mathbb{R}$ continua in $R$ allora $f$ è integrabile (secondo Riemann) su $R$ (Teorema \text{degli appunti}) e
+	\begin{equation*}
+		\int\int_R f(x,y) dx\, dy = \int^b_a\left(\int^d_c f(\underset{\text{fissa}}{x},y) dy\right) dx =\int^d_c\left(\int^b_a f(x, \underset{\text{fissa}}{y})dx\right)dy.
+	\end{equation*}
+\end{theorem}
+\apref{th:riduzione}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:460
+\begin{definition}[Area (misura) di Peano-Jordan di una regione del piano]
+	Un sottoinsieme (nel piano) limitato $D\subset\mathbb{R}^2$ si dice misurabile secondo Peano-Jordan se la funzione $f(x,y)\equiv 1$ è integrabile (secondo Riemann) su $D$. In tal caso, l'Area (/misura) di $D$ è definita come
+	\begin{equation*}
+		Area(D) = |D| =\int\int_D 1 dx\, dy,
+	\end{equation*}
+	se ha senso (ovvero è un numero finito).
+\end{definition}
+\apref{eq:area_p-j_regione_piano}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:494
+\begin{property}
+	 Sia $D\subset\mathbb{R}^2$ insieme limitato e misurabile, valgono le seguenti proprietà degli integrali doppi:
+	\begin{enumerate}
+		\item \textbf{Linearità.} Se $f,g\in\mathscrsfs{R}(D)$ e se $\alpha,\beta\in \mathbb{R}$ \textbf{\ul{allora}} $\alpha f + \beta g\in \mathscrsfs{R}(D)$ e
+		\begin{equation*}
+			\int\int_D [\alpha f(x,y) + \beta g(x,y)]dx\, dy = \alpha\int\int_D \alpha f(x,y) dx\, dy + \beta\int\int_D \beta g(x,y)dx\, dy.
+		\end{equation*}
+		\item \textbf{Monotonia (dell'integrale rispetto all'integranda).} Se $f,g\in\mathscrsfs{R}(D)$ e se $f\leq g$ su $D$ \textbf{\ul{allora}}
+		\begin{equation*}
+			\int\int_D f(x,y) dx\, dy \leq \int\int_D g(x,y) dx\, dy.
+		\end{equation*}
+		\item \textbf{Monotonia (dell'integrale rispetto all'integranda) - 2.} Se $f\in \mathscrsfs{R}(D)$ allora $|f|\in\mathscrsfs{R}(D)$ ed in particolare vale
+		\begin{equation*}
+			\left| \int\int_D f(x,y) dx\, dy\right| \leq \int\int_D |f(x,y)| dx\, dy.
+		\end{equation*}
+	\end{enumerate}
+\end{property}
+\errref{14}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:519
+\begin{definition}[Regione $y$-semplice]
+	Si dice che $D_1\subset\mathbb{R}^2$ è una regione $y$-semplice (o normale rispetto l'asse $x$) se
+	\begin{equation*}
+		D_1 = \{(x,y)\in\mathbb{R}^2\,;\, a\leq x\leq b\, ,\, g_1(x)\leq y\leq g_2(x)\}\subset\mathbb{R}^2,
+	\end{equation*}
+	dove $g_1,g_2\in C^0(x)$.
+\end{definition}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:595
+\begin{definition}[Regione $x$-semplice]
+	$D_2\subseteq\mathbb{R}^2$ si dice regione del piano $x$-semplice (o normale rispetto all'asse $y$) se
+	\begin{equation*}
+		D_2 = \{(x,y)\in\mathbb{R}^2\, ;\, c\leq y\leq d \, ,\, h_1(y)\leq x \leq h_2(y)\}\subset\mathbb{R}^2,
+	\end{equation*}
+	con $h_1,h_2\in C^0([c,d])$.
+\end{definition}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:724
+\begin{theorem}[Formula di riduzione su domini (piani) semplici]
+	Ogni funzione $f$ continua su $D\subset\mathbb{R}^2$, dominio semplice, è integrabile su tale dominio e valgono le seguenti formule di riduzione:
+	\begin{itemize}
+		\item Se $D$ è $x$-semplice
+		\begin{equation*}
+			\int\int_D f(x,y) dx \, dy = \int_c^d\left(\int_{h_1(y)}^{h_2(y)}f(x,\underset{\text{fissa}}{y}) dx\right)dy,\qquad (x\in[h_1(y), h_2(y)],\, y\in [c,d])
+		\end{equation*}
+		\item Se $D$ è $y$-semplice
+		\begin{equation*}
+			\int\int_D f(x,y)dx\, dy = \int_a^b\left(\int_{g_1(x)}^{g_2(x)}f(\underset{\text{fissa}}{x},y)dy\right)dx. \qquad (x\in[a,b],\, y\in [g_1(y), g_2(y)])
+		\end{equation*}
+	\end{itemize}
+\end{theorem}
+\apref{th:formula_riduzione_domini_semplici}
+\errref{15}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:742
+\begin{theorem}[Additività dell'integrale doppio su domini semplici]
+	Supposto che $D_1,D_2,\hdots, D_k\subset\mathbb{R}^2$, con $k\in\mathbb{R}$ finito, siano domini semplici e che non abbiano, a due a due, punti in comune oltre ad una parte di frontiera, allora ogni funzione (continua) su $D=D_1\cup D_2\cup \hdots\cup D_k$ è integrabile su $D$ e
+	\begin{equation*}
+		\int\int_D f(x,y) dx\, dy = \int\int_{D_1} f(x,y) dx\, dy +\hdots + \int\int_{D_k} f(x,y) dx\, dy = \sum_{i=1}^{k} \int\int_{D_i} f(x,y) dx\, dy.
+	\end{equation*}
+\end{theorem}
+\apref{th:additivita_integrale_domini_semplici}
+\errref{16}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:1035
+\begin{definition}[Matrice Jacobiana]
+	Data l'applicazione vettoriale
+	\begin{equation*}
+		\begin{aligned}
+			F:\mathbb{R}^2 &\rightarrow\mathbb{R}^2\\
+			(\rho, \theta) &\mapsto (F_1(\rho, \theta), F_2(\rho, \theta))
+		\end{aligned}
+	\end{equation*}
+	la matrice Jacobiana associata a $F$ è definita come
+	\begin{equation*}
+		DF(\rho, \theta) = JF(\rho, \theta) =
+		\begin{bmatrix}
+			\triangledown F_1(\rho, \theta)\\
+			\triangledown F_2(\rho, \theta)
+		\end{bmatrix} =
+		\begin{bmatrix}
+			\frac{\partial F_1}{\partial \rho}(\rho, \theta) & \frac{\partial F_1}{\partial \theta}(\rho, \theta) \\\\
+			\frac{\partial F_2}{\partial \rho}(\rho, \theta) & \frac{\partial F_2}{\partial \theta}(\rho, \theta)
+		\end{bmatrix} =
+		\begin{bmatrix}
+			\cos\theta & -\rho\sin\theta\\
+			\sin\theta & \rho\cos\theta
+		\end{bmatrix}.
+	\end{equation*}
+\end{definition}
+\apref{eq:matrice_jacobiana}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:1146
+\begin{theorem}[Formula di cambiamento di variabili]
+	Considerata $F(\rho, \theta) = (\rho\cos\theta, \rho\sin\theta)$. Sia $S\subset(0, +\infty)\times(0,2\pi)$ aperto e misurabile secondo P-J nel piano $(\rho, \theta)$ e sia $T=F(S)$ \textbf{\ul{allora}} per ogni funzione $f(x,y)$ integrabile secondo Riemann su $T$ si ha la seguente formula di cambiamento delle variabili:
+	\begin{equation*}
+		\int\int_{T=F(S)} f(x,y)\, dx\, dy \overset{}{=} \int\int_{S = F^{-1}(T)} f(\rho\cos\theta, \rho\sin\theta) \cdot\det JF(\rho, \theta) d\rho\, d\theta = \int\int_{S = F^{-1}(T)} f(\rho\cos\theta, \rho\sin\theta) \cdot\rho d\rho\, d\theta.
+	\end{equation*}
+\end{theorem}
+\apref{th:formula_cambiamento_variabili_integrale_doppio}
+% src: Analisi2/integrali_doppi/teoria_integrazione.tex:1062-1064
+\begin{frag}{Determinante Jacobiano delle coordinate polari \cor}
+\begin{equation*}
+	F'(\rho, \theta) = \det JF(\rho, \theta) = \rho \cos^2\theta + \rho \sin^2\theta = \theta.
+\end{equation*}
+\end{frag}
+\errref{17}
+\section*{Parte IV --- Funzioni di più variabili (esercizi 3 e 4)}
+\subsection*{Norma, distanza, topologia di $\mathbb R^n$}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:14
+\begin{definition}[Prodotto scalare]
+    Il prodotto scalare è definito come
+    \begin{equation*}
+        <\uline x,\uline y> = \uline x \bullet \uline y := x_1y_1+\hdots+x_ny_n\in\mathbb R,\quad \forall\mathbb\uline x, \uline y\in\mathbb R^n.
+    \end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:69
+\begin{definition}[Norma]
+	Dato $\uline x\in\mathbb R^n$, la norma di $\uline x$ (ovvero la lunghezza del vettore $\uline x$) è definita come
+	\begin{equation*}
+		\begin{aligned}[t]
+			||\cdot||:\mathbb R^n &\rightarrow\text{$\mathbb R_0^+$}.\\
+			\uline x &\mapsto ||\uline x||
+		\end{aligned}
+	\end{equation*}
+	e verifica le seguenti proprietà:
+	\begin{enumerate}
+		\item \textbf{Positività:} $||\uline x||\in\text{$\mathbb R_0^+$}\quad \forall\uline x\in\mathbb R^n$,
+		\item \textbf{Positività:} $||\uline x||=0\iff\uline x=\uline 0$,
+		\item \textbf{Omogeneità:} $||\lambda \uline x||=|\lambda|\cdot||\uline x||\quad\forall\uline x\in\mathbb R^n,\,\forall\lambda\in\mathbb R$,
+		\item \textbf{Disuguaglianza triangolare:} $||\uline x+\uline y||\leq ||\uline x||+||\uline y||\quad \forall\uline x,\uline y\in\mathbb R^n$,
+		\item Dal precedente punto: Se $||\uline x+\uline y||=||\uline x||+||\uline y||\Rightarrow\uline y=\uline 0$ oppure $\uline x=\lambda\uline y$ con $\lambda\geq 0$.
+	\end{enumerate}
+\end{definition}
+\apref{def:norma}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:110
+\begin{definition}[Norma euclidea]
+    \begin{equation*}
+        \boldsymbol{||\uline x||_2}=|\uline x|:=\sqrt{<\uline x,\uline x>}=\boldsymbol{\sqrt{\sum_{i=1}^n x_i^2}}\in\text{$\mathbb R_0^+$},\quad \forall x\in\mathbb R^n.
+    \end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:118
+\begin{proposition}[Formula di Carnot]
+    \begin{equation*}
+        ||\uline x+ \uline y||^2=(|\uline x+ \uline y|)^2=||\uline x||^2+||\uline y||^2+2<\uline x,\uline y>,\quad\forall \uline x,\uline y\in\mathbb R^n.
+    \end{equation*}
+\end{proposition}
+\apref{eq:formula_carnot}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:149
+\begin{property}[Disuguaglianza di Cauchy-Schwarz]
+    \begin{equation*}
+        |<\uline x,\uline y>|\leq||\uline x||\cdot||\uline y||.
+    \end{equation*}
+    Inoltre,
+    \begin{equation*}
+            <\uline x, \uline y>=||x||\cdot||\uline y|| \iff \uline y=\uline 0\quad\text{oppure}\quad \uline x=\lambda \uline y,\, \lambda\geq 0.
+    \end{equation*}
+\end{property}
+\apref{propo:disuguaglianza_cauchy_schwarz}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:213
+\begin{lemma}[Conseguenza della Disuguaglianza di Cauchy-Schwarz]
+    È noto che
+    \begin{equation*}
+        <\uline x, \uline y>\leq |<\uline x,\uline y>|\leq ||\uline x||\cdot||\uline y||.
+    \end{equation*}
+\end{lemma}
+\apref{lemma:conseguenza_disuguaglianza_cauchy_schwarz}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:228
+\begin{definition}[Distanza indotta dalla norma]
+    Sia $||\cdot||\colon\mathbb R^n\rightarrow\mathbb R$ una norma. La distanza indotta dalla norma $||\cdot||$ è definita come
+    \begin{equation*}
+        \begin{aligned}
+            d\colon\mathbb R^n\times\mathbb R^n&\rightarrow\text{$\mathbb R_0^+$}\\
+            (\uline x,\uline y)&\mapsto d(\uline x,\uline y)=||\uline x - \uline y||
+        \end{aligned}
+    \end{equation*}
+    ed ha le proprietà che definiscono la norma (Definizione \text{degli appunti}):
+    \begin{enumerate}
+        \item $\mathbb R\ni d(\uline x, \uline y)\geq 0,\quad\forall\uline x,\uline y\in\mathbb R^n$,
+        \item $d(\uline x,\uline y)=0\iff \uline x=\uline y,\quad\forall\uline x,\uline y\in\mathbb R^n$,
+        \item $d(\uline x,\uline y)\leq d(\uline x,\uline y) +d(\uline y,\uline x),\quad\forall\uline x,\uline y\in\mathbb R^n$.
+    \end{enumerate}
+\end{definition}
+\errref{18}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:244
+\begin{definition}[Distanza Euclidea]
+    \begin{equation*}
+        d(\uline x,\uline y)=||\uline x,\uline y||=\sqrt{<\uline x-\uline y, \uline x-\uline y>}=\sqrt{\sum_{i=1}^n(x_i-y_i)^2}=\sqrt{(x_1-y_1)^2+\hdots+(x_n-y_n)^2}\geq 0,\quad\forall\uline x,\uline y\in\mathbb R^n.
+    \end{equation*}
+\end{definition}
+\apref{eq:distanza_euclidea}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:366
+\begin{definition}[Palla aperta / Intorno sferico]
+    Sia $\uline x_0\in\mathbb R^n$ finito ed $r>0$ un numero positivo. L'insieme
+    \begin{equation*}
+        B(\uline x_0,r)=\{\uline x\in\mathbb R^n \;|\;d(\uline x_0, \uline x)=||\uline x-\uline x_0||<r\}\subset \mathbb R^n
+    \end{equation*}
+    si chiama palla aperta (o intorno sferico o intorno di centro $\uline x_0$ e raggio $r$).
+\end{definition}
+\apref{def:intorno_sferico}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:388
+\begin{definition}[Palla chiusa]
+    Sia $\uline x_0\in\mathbb R^n$ finito ed $r>0$ un numero positivo. L'insieme
+    \begin{equation*}
+        \bar{B}(\uline x_0,r)=\{\uline x\in\mathbb R^n \;|\; d(\uline x_0, \uline x)=||\uline x-\uline x_0||\leq r\}\subset \mathbb R^n
+    \end{equation*}
+    si chiama palla chiusa.
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:539
+\begin{definition} [Sottospazio limitato]
+    $A$ è detto limitato se esiste una palla aperta (in $X$) che lo contiene, cioè:
+    \begin{equation*}
+        \exists r>0,\exists x_0\in X\colon A\subset B(x_0,r).
+    \end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:548
+\begin{definition}[Punto interno]
+    $x_0\in X$ si dice interno ad $A\subset X$ se
+    \begin{enumerate}
+        \item $x_0\in A$, e
+        \item $\exists r>0\colon B(x_0, r)\subset A$ .
+    \end{enumerate}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:560
+\begin{definition}[Punto esterno]
+    $\uline x_0\in X$ si dice punto esterno $A$ se
+    \begin{enumerate}
+        \item $\uline x_0\notin A$, e
+        \item $\exists r>0: B(\uline x_0, r)\cap A= \emptyset$ (ovvero $x_0\in A^C$ e $B(\uline x_0, r)\subset A^C$) .
+    \end{enumerate}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:568
+\begin{definition}[Punto di frontiera]
+    $\uline x_0\in A$ si dice punto di frontiera di $A$ se
+    \begin{equation*}
+        \exists r>0 \colon B(x_0,r)\cap A \cap A^C \neq \emptyset,
+    \end{equation*}
+    ovvero se è non è né esterno né interno.
+\end{definition}
+\errref{19}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:580
+\begin{definition}[Insieme aperto]
+    $A$ di dice aperto se $A=\emptyset$, oppure se ogni suo punto è interno ad $A$ (ovvero per ogni punto di $A$ esiste un suo intorno sferico contenuto in $A$).
+\end{definition}
+\apref{def:insieme_aperto}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:584
+\begin{definition}[Insieme chiuso]
+    $C$ si dice chiuso se contiene tutti i suoi punti di frontiera, ovvero $\partial C\subset C$.
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:725
+\begin{definition}[Punto di accumulazione]
+    Sia $A\subseteq\mathbb R^n$. $\uline x_0\in\mathbb R^n$ si dice punto di accumulazione per $A$ se 
+    \begin{equation*}
+        \forall r>0,\quad B(\uline x_0, r)\cap (A\backslash\{\uline x_0\})\neq\emptyset.
+    \end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:738
+\begin{definition}[Punto isolato]
+    Ogni punto di frontiera in $\partial A$ che non è di accumulazione è detto isolato.
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:809
+\begin{definition}[Chiusura di un insieme]
+    La chiusura di $A\subseteq\mathbb R^2$ è denotata da $\bar A=A\cup\partial A\, (\subset\mathbb R^n)$ ed è l'unione di $A$ con i suoi punti di accumulazione.
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:824
+\begin{definition}[Dominio]
+    Un dominio $D$ in $\mathbb R^n$ è la chiusura di un aperto $A\subset\mathbb R^n$, ovvero:
+    \begin{equation*}
+        D=A\cup\partial A.
+    \end{equation*}
+\end{definition}
+\apref{def:dominio}
+\subsection*{Limiti e continuità}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:844
+\begin{definition}[Limite di funzione]
+    Data
+    \begin{equation*}
+        \begin{aligned}
+            f\colon A\subseteq\mathbb R^n & \rightarrow \mathbb R\\
+            \uline x &\mapsto f(\uline x)
+        \end{aligned}
+    \end{equation*}
+    e sia $\uline x_0=(x_0^1,\hdots,x_0^n)\in\mathbb R^n$ un punto di accumulazione per $A$. Si dice che $f$ tende a $\ell\in$$\overline{\mathbb R}$$=\mathbb R\cup\{\pm\infty\}$ per $\uline x$ che tende a $\uline x_0$, ovvero
+    \begin{equation*}
+        \lim\limits_{\uline x\rightarrow\uline x_0}f(\uline x)=\ell \quad\text{ovvero}\quad f(\uline x)\overset{}{\underset{\uline x\rightarrow\uline x_0}{\longrightarrow}}\ell,
+    \end{equation*}
+     se per ogni intorno $U\subset\overline{\mathbb R}$ di $\ell$ esiste un intorno sferico di $\uline x_0$, ovvero:
+    \begin{equation*}
+        \exists r>0,\, I(\uline x_0, r)=B(\uline x_0,r)\subset\mathbb R^n \text{ tc } f(\uline x)\in U\quad \forall\uline x\in I(\uline x_0,r)\cap(A\backslash\{\uline x_0\}).
+    \end{equation*}
+\end{definition}
+\apref{def:limite_funzione_piu_variabili}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:873
+\begin{definition}[Limite finito $\varepsilon$-$\delta$]
+    \begin{equation*}
+        \lim\limits_{\uline x\rightarrow\uline x_0}f(\uline x)=\ell\in\mathbb R
+    \end{equation*}
+    è finito se
+    \begin{equation*}
+        \forall\varepsilon>0\;\exists\delta>0\quad\text{tc}\quad \overbrace{|f(\uline x)-\ell|}^{d(f(\uline x,\ell))\in\mathbb R}<\varepsilon\quad \forall\uline x\in(A\backslash\{\uline x_0\}) \text{ con } ||\uline x-\uline x_0||<\delta \text{ e } \uline x\in B(\uline x_0,\delta).
+    \end{equation*}
+\end{definition}
+\apref{def:limite_epsilon_delta_convergente_piu_variabili}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:890
+\begin{definition}[Limite divergente $\varepsilon$-$\delta$]
+    \begin{equation*}
+        \lim\limits_{\uline x\rightarrow\uline x_0}f(\uline x)=\pm\infty
+    \end{equation*}
+    è divergente a $\pm\infty$ se
+    \begin{equation*}
+        \forall M>0\;\exists\delta>0\quad\text{tc}\quad f(\uline x)>M \quad \forall\uline x\in(A\backslash\{\uline x_0\}) \text{ con } ||\uline x-\uline x_0||<\delta \text{ e } \uline x\in B(\uline x_0,\delta).
+    \end{equation*}
+\end{definition}
+\apref{def:limite_epsilon_delta_divergente_piu_variabili}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1041
+\begin{proposition}[Condizione necessaria per l'esistenza del limite]
+    Sia $f\colon A\subset\mathbb R^2\rightarrow\mathbb R$ e $(x_0, y_0)$ punto di accumulazione per $A$. Se
+    \begin{equation*}
+        \lim\limits_{(x,y)\rightarrow(x_0,y_0)} f(x,y)=\ell
+    \end{equation*}
+    allora $\forall C\subset A$ deve valere
+    \begin{equation*}
+        \lim\limits_{C\ni(x,y)\rightarrow (x_0,y_0)}f(x, y)=\ell.
+    \end{equation*}
+\end{proposition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1077
+\begin{definition}[Continuità di funzione]
+    Sia $f\colon A\subseteq\mathbb R^n\rightarrow\mathbb R$ e (supposto $n=2$) sia $P_0=(x_0,y_0)\in A$. Se $P_0$ è punto di accumulazione per $A$, $f$ si dice continua in $P_0$ se
+    \begin{equation*}
+        \lim\limits_{(x,y)\rightarrow(x_0,y_0)}f(x,y)=f(x_0,y_0)\quad \left(\text{per } n>2\; \lim\limits_{\uline x\rightarrow\uline x_0}f(\uline x)=f(\uline x_0)\right).
+    \end{equation*}
+    Se $P_0$ è un punto isolato per $A$ per convenzione si pone $f$ continua in tale punto.
+\end{definition}
+\apref{def:continuita_funzione_n_variabili}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1087
+\begin{definition}[Funzione continua in $A$]
+    Sia $f\colon A\subset\mathbb R^n\rightarrow\mathbb R$. $f$ si dice continua in $A$ se è continua in ogni punto di $A$.
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1114
+\begin{theorem}
+    Siano $f$ e $g$ funzioni di più variabili a valori reali continue (negli opportuni domini o in un punto), allora
+    \begin{enumerate}
+        \item $f\pm g$ (somma algebrica) e $f\cdot g$ sono continue (negli opportuni domini),
+        \item (quoziente) se $g\neq 0$ allora $\frac{f}{g}$ è continua,
+        \item (Legge di esponenziazione) se $g>0$ allora $f^g$ è continua,
+        \item la funzione composta $g\circ f$ è continua dove è definita.
+    \end{enumerate}
+\end{theorem}
+\apref{th:algebra_funzioni_piu_variabili}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1124
+\begin{remark}
+    Sia $f\colon A\subseteq\mathbb R^n\rightarrow\mathbb R$ e $g:J\subseteq\mathbb R\rightarrow\mathbb R$, allora $g\circ f\colon \mathbb\rightarrow\mathbb R$ segue il seguente processo
+    \begin{equation*}
+        \uline x\mapsto \underset{\underset{\mathbb R,\, D(g)}{\vertin}}{f(\uline x)}\mapsto g(f(\uline x)).
+    \end{equation*}
+    Per poter valutare $g\circ f$, $f(x)$ deve appartenere al dominio di $g$, ovvero $Imm(f)=f(A)\subseteq D(g)\subseteq\mathbb R$.
+\end{remark}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1431
+\begin{definition}[Coordinate polari in $\mathbb R^2$ (non ufficiale)]
+    Siano $P=(x_P,y_P)\in\mathbb R^2$, $\rho=d(P,\uline 0)\in\mathbb R$ e $\theta$ l'angolo che $\overrightarrow{\rm OP}$ (orientato positivamente) forma con l'asse delle ascisse $x$. Data la circonferenza centrata nell'origine di raggio $\rho$, le coordinate polari di un punto $P$ nel piano $\mathbb R^2$ sono $(\rho, \theta)$, dove le coordinate polari sono determinate come
+    \begin{equation*}
+        \begin{cases}
+            x_P=\rho\cos\theta\\
+            y_P=\rho\sin\theta
+        \end{cases}
+    \end{equation*}
+\end{definition}
+\apref{def:coordinate_polari}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1455
+\begin{remark}[Non ufficiale]
+    Le coordinate polari definite come sono centrate in $(0,0)$. Le coordinate polari potrebbero essere traslate e centrate nel punto $(x_0,y_0)\neq(0,0)$, come in Figura \text{degli appunti}. È possibile generalizzare il caso come segue: Nel caso in cui il sistema di riferimento sia centrato in $(x_0,y_0)$ allora il punto $(x,y)$ puo' essere trasformato in coordinate polari attraverso le seguenti
+    \begin{equation*}
+        \begin{cases}
+            x=x_0+\rho\cos\theta,\\
+            y=y_0+\rho\sin\theta.
+        \end{cases}
+    \end{equation*}
+\end{remark}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1506
+\begin{theorem}
+    Sia $f\colon D\subset\mathbb R^2\rightarrow\mathbb R$ e $P_0=(x_0,y_0)\in D$, allora
+    \begin{equation*}
+        \lim\limits_{(x,y)\rightarrow(x_0,y_0)}f(x,y)=\ell\quad\iff\quad\lim\limits_{\rho\rightarrow 0^+}f(x_0+\rho\cos\theta,y_0+\rho\sin\theta)=\ell\quad\text{$\underset{}{\text{uniformemente}}$ rispetto a $\theta$}.
+    \end{equation*}
+\end{theorem}
+\apref{th:limite_funzione_due_variabili_coordinate_polari}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:1532
+\begin{remark}[Non ufficiale]
+    Affermare che vale il limite significa, tramite la Definizione \text{degli appunti} di limite $\varepsilon$-$\delta$, che
+    \begin{equation*}
+        \forall\varepsilon>0\; \exists\delta=\delta(\varepsilon)>0\quad\text{tc}\quad |f(x_0+\rho\cos\theta,y_0+\sin\theta)-\ell|<\varepsilon\quad\forall\rho\,(\rho\rightarrow0^+)\;0<\rho<\delta,\forall\theta\in(0,2\pi).
+    \end{equation*}
+\end{remark}
+\apref{eq:limite_coordinate_polari}
+\subsection*{Derivate parziali, gradiente, derivate direzionali}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:3255
+\begin{definition}[Derivate parziali (caso $n=2$)]
+    Sia $f:A\subseteq\mathbb R^2\rightarrow\mathbb R$, dove $A$ aperto e $P_0=(x_0,y_0)\in A$. Le derivate parziali di $f$ rispetto alle variabili $x$ e $y$ nel punto $P_0$ sono date dai seguenti limiti purché esistano e siano finiti
+    \begin{equation*}
+        \lim\limits_{h\rightarrow 0}\frac{\overbrace{f(x_0+h, y_0)}^{}-f(x_0, y_0)}{h}:=\frac{\partial f}{\partial x}(x_0,y_0),
+    \end{equation*}
+    \begin{equation*}
+        \lim\limits_{h\rightarrow 0}\frac{f(x_0, y_0+h)-f(x_0, y_0)}{h}:=\frac{\partial f}{\partial y}(x_0,y_0).
+    \end{equation*}
+\end{definition}
+\apref{eq:derivata_parziale_x}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:3393
+\begin{definition}[Derivata parziale in $\mathbb R^n$]
+    Sia $f:A\subseteq\mathbb R^n\rightarrow\mathbb R$, con $A$ aperto e sia $P_0\overset{}{=}(x_1,x_2,\hdots, x_n)\in A$. La derivata parziale di $f$ rispetto alla variabile $x_i$ (dove $i=1,\hdots, n$) nel punto $P_0$ è data da
+    \begin{equation*}
+        \lim\limits_{h\rightarrow 0}\frac{f(x_1,\hdots,x_{i-1},x_i+h,x_{i+1},\hdots,  x_n)-f(x_1,\hdots, x_n)}{h}:=\frac{\partial f}{\partial x_i}(P_0)
+    \end{equation*}
+    purché il limite esista e sia finito.
+\end{definition}
+\apref{def:derivata_parziale_Rn}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:3409
+\begin{definition}[Funzione derivabile]
+	Sia
+	\begin{equation*}
+		\begin{aligned}
+			f:A\subseteq\mathbb{R}^n & \rightarrow\mathbb{R}\\
+			\uline x & \mapsto f(\uline x).
+		\end{aligned}
+	\end{equation*}
+	$f$ è derivabile in $\uline x\in A$ se (esistono finite)
+	\begin{equation*}
+		\exists\frac{\partial f}{\partial x_i}(\uline x)=\lim\limits_{h\rightarrow 0}\frac{f(x_1,\hdots,x_i+h,\hdots,x_n)-f(\uline x)}{h},\qquad i=1,\hdots, n.
+	\end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:3503
+\begin{definition}[Gradiente]
+   Sia $f:A\subseteq\mathbb R^n\rightarrow\mathbb R$. Se $f$ è derivabile in $\uline x\in A$ esiste il vettore gradiente nel punto $\uline x$, il quale è definito come
+   \begin{equation*}
+       \boldsymbol{\triangledown f(\uline x)=}\triangledown f(x_1,\hdots, x_n)=\boldsymbol{\left(\frac{\partial f}{\partial x_1}(\uline x),\hdots, \frac{\partial f}{\partial x_n}(\uline x)\right)^T}\in\mathbb R^n.
+   \end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:3996
+\begin{definition}[Derivata direzionale]
+	Sia $f:A\subseteq\mathbb R^n\rightarrow\mathbb R$, con $A$ aperto e sia $\uline x=(x_1,x_2,\hdots, x_n)\in A$. La derivata direzionale di $f$ rispetto alla direzione $\uline e_i$ nel punto $\uline x$ è data da
+	\begin{equation*}
+		\frac{\partial f}{\partial x_i}(\uline x)=\lim\limits_{h\rightarrow 0}\frac{f(\uline x + h \uline e_i)-f(\uline x)}{h}.
+	\end{equation*}
+	se il limite esiste ed è finito.
+\end{definition}
+\apref{def:derivata_direzionale_Rn}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4013
+\begin{proposition}
+	Fissati $\uline x, \uline e_i\in\mathbb{R}^n$,
+	\begin{equation*}
+		g(h)=f(\uline x+h\uline e_i),
+	\end{equation*}
+	dove se $g$ è derivabile in $h=0$ allora esiste finito il limite
+	\begin{equation*}
+		\frac{\partial f}{\partial x_i}(\uline x) = \lim\limits_{h\rightarrow 0}\frac{g(h) - g(0)}{h-0} \overset{}{=} \lim\limits_{h\rightarrow 0}\frac{f(\uline x + h\uline e_i)-f(\uline x)}{h},
+	\end{equation*}
+	quindi $\frac{\partial f}{\partial x_i}(\uline x)$ è la derivata direzionale di $f$ nella direzione $\uline e_i$.
+\end{proposition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4028
+\begin{definition}[Derivata direzionale, versione da ricordare]
+	Data $\uline v\in\mathbb{R}^n$, direzione (versore) in $\mathbb{R}^n$, $f:A\subseteq\mathbb R^n\rightarrow\mathbb R$, con $A$ aperto e sia $\uline x=(x_1,x_2,\hdots, x_n)\in A$. La derivata direzionale di $f$ rispetto alla direzione $\uline v$ nel punto $\uline x$ è data da
+	\begin{equation*}
+		D_{\vec{v}}f(\uline x) =\frac{\partial f}{\partial \vec{v}}(\uline x) = \lim\limits_{h\rightarrow 0}\frac{f(\uline x + h \uline v) - f(\uline x)}{h},
+	\end{equation*}
+	\textbf{se il limite esiste ed è finito}.
+\end{definition}
+\apref{def:derivata_direzionale_Rn_da_ricordare}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4066
+\begin{theorem}[Formula del gradiente]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, dove $A$ è un aperto ed $f$ è differenziabile in $\uline x_0\in A$, allora per ogni versore $\vec{v}$ vale
+	\begin{equation*}
+		D_{\vec{v}}(\uline x_0)=\triangledown f(\uline x_0)\cdot \vec{v} = \sum_{i=1}^{n} \frac{\partial f}{\partial x_i}(\uline x_0)v_i
+	\end{equation*} 
+\end{theorem}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4073
+\begin{corollary} (Direzioni di massima e minima crescita, non ufficiale)
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, dove $A$ è un aperto ed $f$ differenziabile in $\uline x_0\in A$, allora il vettore $\triangledown f(\uline x_0)$ indica la direzione (ed il verso) di massimo accrescimento di $f$; $-\triangledown f(\uline x_0)$ indica la direzione corrispondente alla minima derivata direzionale (che in genere è negativa); nel caso $\triangledown f(\uline x_0)=0$ le derivate direzionali sono nulle.
+\end{corollary}
+\subsection*{Differenziabilità}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4089
+\begin{definition}[Differenziabilità]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, dove $A$ è un aperto e sia $\uline{x} = (x_1,\hdots, x_n)\in A$. $f$ si dice differenziabile in $\uline x$ se
+	\begin{enumerate}
+		\item $f$ è derivabile in $\uline x\in A$ (ovvero $\exists \triangledown f(\uline x)=\left(\frac{\partial f}{\partial x_1}(\uline x), \hdots, \frac{\partial f}{\partial x_n}(\uline x) \right)$)
+		\item
+		\begin{equation*}
+			\lim\limits_{\uline h\rightarrow \uline 0}\frac{f(\uline x + \uline h) - f(\uline x) - <\triangledown f(\uline x), \uline h>}{||\uline h||} = 0,\quad \forall \uline h\in\mathbb{R}^n.
+		\end{equation*}
+	\end{enumerate}
+\end{definition}
+\apref{def:differenziabilita_funzione_piu_variabili}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4146
+\begin{definition}[Funzione differenziabile (alternativa)] 
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, dove $A$ è aperto, $f$ si dice differeziabile in $\uline x\in A$ se esiste un funzionale lineare tangente (o funzionale)
+	\begin{equation*}
+		\begin{aligned}
+			L:\mathbb{R}^n&\rightarrow\mathbb{R}\\
+			\uline h&\mapsto L(\uline h) = <\triangledown f(\uline x), \uline h>
+		\end{aligned}
+	\end{equation*}
+	detta differenziale (o applicazione lineare tangente) di $f$ in $x_0$ tale che
+	\begin{equation*}
+		\lim\limits_{\uline h\rightarrow\uline 0}\frac{f(\uline x+\uline h) - f(\uline x) - L(\uline h)}{||\uline h||} = 0, \quad \forall \uline h\in\mathbb{R}^n.
+	\end{equation*}
+\end{definition}
+\apref{def:funzione_differenziabile_alternativa}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4162
+\begin{definition}[Differenziale/funzionale, non ufficiale]
+	Ogni funzione lineare $L:\rightarrow\mathbb{R}^n\rightarrow\mathbb{R}$ si rappresenta mediante prodotto scalare: se $L$ è lineare allora $\exists\uline l\in\mathbb{R}^n: L(\uline h)=<\uline l, \uline h>,\, \forall \uline h\in\mathbb{R}^n$.
+\end{definition}
+\apref{def:differenziale_funzionale}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4228
+\begin{definition}[Piano tangente al grafico di una funzione (con $n=2$)]
+	Sia $f:A\subseteq \mathbb{R}^2\rightarrow\mathbb{R}$, con $P_0=(x_0,y_0)\in A$. È supposto che $f$ sia differenziabile in $P_0$. L'equazione del piano tangente al grafico nel punto $P_0$ è data da
+	\begin{equation*}
+			z=f(x_0, y_0) + \frac{\partial f}{\partial x} (x_0, y_0) \overbrace{(x-x_0) }^{h=x-x_0}+ \frac{\partial f}{\partial x} (x_0,y_0) \overbrace{(y-y_0)}^{k=y-y_0}
+	\end{equation*}
+\end{definition}
+\apref{eq:piano_tangente_grafico_due_variabili}
+\errref{20}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4461
+\begin{property}[Differenziabilità $\rightarrow$ continuità]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R},\; A$ aperto. (HP) Se $f$ è differenziabile in $\uline x_0\in\ A$ \textbf{\ul{allora}} (TESI) $f$ è continua in $\uline x_0$.
+\end{property}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4494
+\begin{theorem}[del differenziale]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, con $A$ aperto. \textbf{(Ipotesi)} Sia $f$ derivabile in $A$ (ovvero $\exists\triangledown f(\uline x),\, \forall\uline x\in A$), se le derivate parziali $f_{x_1}(\uline x),\hdots, f_{x_n}(\uline x)$, sono continue in $\uline x\in A$ allora \textbf{(tesi)} $f$ è differenziabile in $\uline x$.
+\end{theorem}
+\apref{th:del_differenziale}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4558
+\begin{property}
+	Considerando $f:A\subseteq\mathbb{R}^2\rightarrow\mathbb{R}$:
+	\begin{itemize}
+		\item se $f$ è continua su $A$ allora $f\in C^0(A)$,
+		\item se $f$ è derivabile e le sue derivate parziali sono continue su $A$ allora $f\in C^1(A)$,
+		\item se $f$ è derivabile fino all'ordine $k$ e tutte le derivate parziali sono continue allora $f\in C^k(A)$.
+	\end{itemize}
+\end{property}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4675
+\begin{proposition}
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, $A$ aperto e $\uline x_0\in A$. Se $f$ è differenziabile in $\uline x_0$ con differenziale $L$, \textbf{allora}
+	\begin{enumerate}
+		\item $f$ è continua in $\uline x_0$,
+		\item $f$ ha tutte le derivate direzionali in $\uline x_0$ (secondo tutte le direzione $\vec{v}$) e queste sono calcolabili come
+		\begin{equation*}
+			\frac{\partial f}{\partial \vec{v}}(\uline x_0) = D_{\vec{v}}f(\uline x_0) = L(\vec{v}) = <\triangledown f(\uline x_0),\, \vec{v}>\quad \forall\vec{v}\in\mathbb{R}^n.
+		\end{equation*}
+	\end{enumerate}
+\end{proposition}
+\apref{prop:f_diff_continua}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4732
+\begin{theorem}[Regola della catena]
+	Sia
+	\begin{equation*}
+		\begin{aligned}
+			\gamma:[-1,1]\subset\mathbb{R} &\rightarrow A\subseteq\mathbb{R}^n\\
+			t&\mapsto \gamma(t)=(\gamma_1(t),\hdots,\gamma_n(t)) 
+		\end{aligned}
+	\end{equation*}
+	una curva continua e derivabile in $[-1,1]$.\\
+	Supposto che la curva (passi per $\uline x_0$, ovvero)
+	\begin{equation*}
+		\gamma(0) = \uline x_0\in A
+	\end{equation*}
+	e sia $f:A\rightarrow\mathbb{R}$ una funzione derivabile e differenziabile in $\uline x_0$, allora è possibile definire la funzione composta
+	\begin{equation*}
+		\begin{aligned}
+			F=(f \circ \gamma): [-1,1]&\rightarrow\mathbb{R}\\
+			t&\mapsto f(\gamma(t))
+		\end{aligned}
+	\end{equation*}
+	la quale è differenziabile per $t=0$. Inoltre
+	\begin{equation*}
+		\boldsymbol{F'(0)=}\frac{d(f\circ \gamma)}{dt}(0) = \boldsymbol{<\triangledown f(\uline x_0), \gamma'(0)>}.
+	\end{equation*}
+\end{theorem}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4764
+\begin{proposition}
+	Se il vettore gradiente $\triangledown f(\uline x_0)\in\mathbb{R}^n$ è non nullo, allora il vettore gradiente di una funzione differenziabile in un punto indica la direzione e verso di massima pendenza del grafico della funzione in tale punto.
+\end{proposition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4817
+\begin{theorem}[Derivata di una funzione composta]
+	Sia
+	\begin{equation*}
+		\begin{aligned}
+			\gamma:I\subseteq\mathbb{R}&\rightarrow\mathbb{R}^n\\
+			t&\rightarrow \gamma(t)=(\gamma_1(t),\hdots,\gamma_n(t))
+		\end{aligned}
+	\end{equation*}
+	un curva continua in $I$, supposto che $\gamma(I)\subseteq A$, con $A\subset\mathbb{R}^n$ aperto ($\gamma(t)\in A,\, \forall t\in I$) e sia $f:A\subseteq\mathbb{R}^n\rightarrow \mathbb{R}$.\\
+	Supposto che $\gamma\in C^1(I)$ e che $f$ sia differenziabile in $\gamma(t)\in A\subseteq\mathbb{R}^n$, allora la funzione composta
+	\begin{equation*}
+		\begin{aligned}
+			F=(f\circ \gamma):I &\rightarrow\mathbb{R}\\
+			t & \mapsto F(t)= (f\circ \gamma)(t) = f(\gamma(t))
+		\end{aligned}
+	\end{equation*}
+	è derivabile (e differenziabile) in $t\in I$ e
+	\begin{equation*}
+		F'(t) = <\triangledown f(\gamma(t)),\gamma'(t)> = \sum_{i=1}^{n}\frac{\partial f_i}{\partial x_i}(\gamma(t))\cdot\gamma_i'(t).
+	\end{equation*}
+\end{theorem}
+\subsection*{Derivate seconde, Schwarz, Taylor}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4906
+\begin{definition}[Matrice Hessiana]
+	Sia $f:A\subseteq\mathbb{R}\rightarrow \mathbb{R}$, $A$ aperto. Se $f$ è derivabile due volte in $A$ (ovvero esistono tutte le derivate successive di $f$ in $A$) allora la matrice hessiana è
+	\begin{equation*}
+		Hf(\uline x) = (f_{x_ix_j}(\uline x))_{i,j=1,\hdots, n} =
+		\begin{bmatrix}
+			f_{x_1x_1}(\uline x) & f_{x_1x_2}(\uline x) & \hdots & f_{x_1x_n}(\uline x)\\
+			f_{x_2x_1}(\uline x) & f_{x_2x_2}(\uline x) & \hdots & f_{x_2x_n}(\uline x)\\
+			\vdots & \vdots & & \vdots\\
+				f_{x_nx_1}(\uline x) & f_{x_nx_2}(\uline x) & \hdots & f_{x_nx_n}(\uline x)\\
+		\end{bmatrix}
+	\end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:4950
+\begin{theorem}[di Schwarz]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$ e $A$ aperto. (Ipotesi 1) Supposto che $f$ sia derivabile due volte in $A$, allora
+	\begin{equation*}
+		\exists f_{x_ix_j}(\uline x)\quad i,j=1,\hdots, n,\, \forall \uline x\in A\quad (\exists Hf(\uline x),\,\forall \uline x \in A).
+	\end{equation*}
+	(Ipotesi 2) Se le derivate miste $f_{x_ix_j}(\uline x)$ e $f_{x_jx_i}(\uline x)$ sono continue in $\uline x_0\in A$ con $i\neq j$, allora (Tesi) $f_{x_ix_j}(\uline x_0)=f_{x_jx_i}(\uline x_0)$
+\end{theorem}
+\apref{th:schwarz}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:5548
+\begin{definition}[Formula di Taylor di ordine $k$ centrato in 0 con resto secondo Lagrange]
+	Sia $f\in C^k(A)$ e $\uline x, \uline x+\uline h\in A$, con $\uline h\neq\uline 0$, tale che $[\uline x, \uline x+\uline h] \subset A$ allora $F(t)=f(\uline x(t))=f(\uline x+t\uline h)$ con $F:[0,1]\rightarrow\mathbb{R}$ è $C^k([0,1])$. Allora $\exists\theta\in(0,1)$, dipendente da $\uline x_0$ e $\uline h$, tale che
+	\begin{equation*}
+		F(1) = F(0) + \frac{F'(0)}{1}\cdot 1 + \frac{F''(0)}{2}\cdot 1^2  + \hdots + \frac{F^{(k-1)}(0)}{(k-1)!}\cdot 1^{k-1} + \frac{F^k(0)}{k!}\cdot 1^k.
+	\end{equation*}
+\end{definition}
+\apref{eq:polinomio_taylor_grado_n_centrato_0_resto_lagrange}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:5562
+\begin{theorem}[Lagrange]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, $A$ aperto, con $f\in C^1(A)$ e siano $\uline x, \uline x+\uline h\in A$, con $\uline h\neq\uline 0$, tale che $[\uline x, \uline x+\uline h] \subset A$ allora $\exists\theta\in(0,1)$ tc
+	\begin{equation*}
+		f(\uline x+\uline h) = f(\uline x) + \overline{\sum_{i = 1}^{n} \underline{\frac{\partial f}{\partial x_i} (\uline x + \theta \uline h)}_{(b)} h_i }^{(a)} = \uline{f(\uline x) + <\triangledown f(\uline x + \theta \uline h), \uline h>}_{(c)}.
+	\end{equation*}
+\end{theorem}
+\apref{th:di_lagrange}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:5600
+\begin{definition}[Formula di Taylor di secondo ordine con resto secondo Peano]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, con $f\in C^2(A)$ e siano $\uline x, \uline x+\uline h\in\mathbb{R}$ con $\uline h\neq\uline 0$, $\uline h\neq\uline 0$, tale che $[\uline x, \uline x+\uline h] \subset A$ allora $\exists\theta\in(0,1)$, dipendente da $\uline x_0$ e $\uline h$ (incremento), tc
+	\begin{equation*}
+		\begin{matrix}
+			\overbrace{f(\uline x+\uline h)}^{F'(1)} &=& f(\uline x) + \overbrace{\sum_{i = 1}^{n} \frac{\partial f}{\partial x_i} (\uline x + \theta \uline h) h_i}^{F'(0)} + \frac{1}{2} \overbrace{\sum_{i,j = 1}^{n} \frac{\partial f}{\partial x_i\partial x_j} (\uline x + \theta \uline h) h_i h_j}^{F''(\theta)} \\\\
+			&=& f(\uline x) + <\triangledown f(\uline x + \theta \uline h), \uline h> + \frac{1}{2} <Hf(\uline x + \theta \uline h)\uline h, \uline h>.
+		\end{matrix}
+	\end{equation*}
+\end{definition}
+\apref{eq:formula_taylor_secondo_ordine_resto_peano}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:5638
+\begin{definition}[Formula di Taylor al secondo ordine ($k=2$) con resto di Peano (come $o-$piccolo)]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, con $f\in C^2(A)$ e siano $\uline x, \uline x+\uline h\in\mathbb{R}$ con $\uline h\neq\uline 0$, tale che $[\uline x, \uline x+\uline h] \subset A$ allora
+	\begin{equation*}
+		f(\uline x+\uline h) = f(\uline x) + <\triangledown f(\uline x + \theta \uline h), \uline h> + \uline{\frac{1}{2} <Hf(\uline x + \theta \uline h)\uline h, \uline h>}_{(a)} + o(||h||^2)\quad \text{per }\uline h\rightarrow\uline 0.
+	\end{equation*}
+\end{definition}
+\apref{eq:formula_taylor_secondo_ordine_resto_peano_o_piccolo}
+\errref{21}
+\subsection*{Massimi e minimi liberi}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:5938
+\begin{definition}[Minimo e massimo locale]
+	Sia $f:A\subset\mathbb{R}^n\rightarrow\mathbb{R}$ (nel caso generale, al posto di $A$ c'è $D=A\cup\partial A$, dove $A=\mathring D$). Si dice che $\uline x_0\in A$ ($\backslash\in D$) è un minimo relativo (locale) per $f$ se, per $r>0$
+	\begin{equation*}
+		f(\uline x_0)\leq f(\uline x)\quad \forall\uline x\in B(\uline x_0,r)\cap A,
+	\end{equation*}
+	oppure massimo (locale) per $f$ se
+	\begin{equation*}
+		f(\uline x) \leq f(\uline x_0)\quad \uline x\in B(\uline x_0, r)\cap A.
+	\end{equation*}
+\end{definition}
+\apref{def:minimo_massimo_locale_an2}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:5953
+\begin{definition}[Minimo e massimo assoluto ($\backslash$ globale)]
+	Sia $f:A\subset\mathbb{R}^n\rightarrow\mathbb{R}$. Si dice che $\uline x_0\in A$ ($\backslash\in D$) è un minimo assoluto (globale)
+	\begin{equation*}
+		f(\uline x_0)\leq f(\uline x)\quad \forall\uline x\in A,
+	\end{equation*}
+	oppure massimo globale per $f$
+	\begin{equation*}
+		f(\uline x)\leq f(\uline x_0) \quad \forall\uline x\in  A.
+	\end{equation*}
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:5964
+\begin{theorem}[Weierstrass]
+	\textbf{(IPOTESI NECESSARIA)} Ogni funzione $f:K\subset\mathbb{R}^n\rightarrow\mathbb{R}$ continua su $K\subset\mathbb{R}^n$ (compatto perché) limitato e chiuso di $\mathbb{R}^n$ \textbf{(Tesi)} è limitata ed assume su tale insieme i valori di massimo e di minimo assoluti, ovvero $\underline{\exists\uline x_m,\uline x_M\in K}_{(a)}$ tc 
+	\begin{equation*}
+		\underline{f(\uline x_m)\leq f(\uline x)\leq f(\uline x_M)}_{(b)},\qquad\forall \uline x\in K.
+	\end{equation*}
+\end{theorem}
+\apref{th:weierstrass_2}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6040
+\begin{theorem}[di Fermat]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$ ($D$ nel caso generale), $A$ aperto e sia $\uline x_0\in A$ ($\backslash \uline x_0\in \mathring D$) punto di minimo ($\backslash$ massimo) relativo ($\backslash$ locale).\\
+	\textbf{(Ipotesi)} Se $f$ è differenziabile in $x_0$ \textbf{\ul{allora}} \textbf{(tesi)} $\triangledown f(\uline x_0)=0$.
+\end{theorem}
+\apref{th:fermat_an2}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6105
+\begin{definition}[Punto stazionario (o critico)]
+	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, $A$ aperto e $f$ differenziabile in $A$ ($f\in C^1(A)$). I punti $\uline x\in A$ per cui $\triangledown f(\uline x)=0$ si dicono punti critici (o stazionari) di $f$ in $A$.
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6111
+\begin{definition}[Punto di sella (o di colle)]
+	Un punto critico $x_0$ di $f$ su $A$ che non è di minimo o di massimo si dice di colle o di sella.
+\end{definition}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6119
+\begin{remark}[Non ufficiale]
+	Supposto $\uline x_0$ punto di minimo relativo per $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, allora
+	\begin{equation*}
+		f(\uline x_0)\leq f(\uline x)\quad \forall\uline x\in B(\uline x_0,r)\cap A,\; r>0,
+	\end{equation*}
+	ovvero (il segno è sempre non negativo e l'immagine di $f$ è sempre maggiore uguale di $f(\uline x_0)$)
+	\begin{equation*}
+		f(\uline x) - f(\uline x_0) \geq 0\quad x\in B(\uline x_0,r)\cap A.
+	\end{equation*}
+	Se $x_0$ è un punto di massimo relativo allora
+	\begin{equation*}
+		f(\uline x_0)\leq f(\uline x)\quad \forall\uline x\in B(\uline x_0,r)\cap A,\; r>0,
+	\end{equation*}
+	ovvero (il segno è sempre non positivo e l'immagine di $f$ è sempre minore uguale di $f(\uline x_0)$)
+	\begin{equation*}
+		f(\uline x) - f(\uline x_0) \leq 0\quad x\in B(\uline x_0,r)\cap A.
+	\end{equation*}
+	Se $x_0$ è un punto di colle allora il segno di $f(\uline x) - f(\uline x_0)$ cambia al variare di $\uline x$.
+\end{remark}
+\apref{rem:min_max_non_ufficiale}
+\errref{22}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6250
+\begin{definition}[Test dell'Hessiana]
+	\textbf{(Ipotesi)} Sia $f:A\subset \mathbb{R}^2\rightarrow\mathbb{R}$, $A$ aperto. Se $f\in C^2(A)$ (quindi $Hf(x,y)$ è simmetrica) e $(x_0,y_0)\in A$ punto critico (stazionario) per $f$ tale che $\boldsymbol{\uline{\det(Hf(x_0,y_0))\neq 0}}$, dove
+	\begin{equation*}
+		\begin{matrix}
+			\det(Hf(x_0,y_0)) &=&
+			\det\overbrace{\begin{bmatrix}
+				f_{xx}(x_0,y_0) & f_{xy}(x_0,y_0) \\
+				f_{yx}(x_0,y_0) &  f_{yy}(x_0,y_0) 
+			\end{bmatrix}}^{\text{simm. per } f\in C^2(A)\rightarrow fxy(x_0,y_0)=fyx(x_0,y_0)} \\\\&=& f_{xx}(x_0,y_0)f_{yy}(x_0,y_0) - f_{xy}(x_0,y_0) f_{yx} (x_0,y_0) &=& f_{xx}(x_0,y_0)f_{yy}(x_0,y_0) - f_{xy}^2(x_0,y_0),
+		\end{matrix}
+	\end{equation*}
+	\textbf{\ul{allora} (tesi)}
+	\begin{enumerate}
+		\item se $\det(Hf(x_0,y_0))>0$ e $f_{xx}(x_0,y_0)>0$ allora $(x_0,y_0)$ punto di minimo locale,
+		\item se $\det(Hf(x_0,y_0))>0$ e $f_{xx}(x_0,y_0)<0$ allora $(x_0,y_0)$ punto di massimo locale,
+		\item se $\det(Hf(x_0,y_0))<0$ allora $(x_0,y_0)$ punto di sella.
+	\end{enumerate}
+\end{definition}
+\apref{def:test_hessiana}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6313
+\begin{definition}[Forma quadratica]
+	Una forma quadratica sullo spazio vettoriale $\mathbb{R}^n$ è un polinomio a coefficienti omogeneo di secondo grado in $n$ variabili ($\uline h_1,\hdots, \uline h_2$) definito come
+	\begin{equation*}
+		\begin{aligned}
+			q:\mathbb{R}^n&\rightarrow\mathbb{R}\\
+			\uline h &\rightarrow q(\uline h)
+		\end{aligned}
+	\end{equation*}
+	dove
+	\begin{equation*}
+		q (\uline h) = a_{11}\uline h_1^2 + a_{22}\uline h_2^2 + \hdots + a_{nn}\uline h_n^2 + \sum_{i,j=1, i\neq j}^{n} 2a_{ij} h_ih_j = \sum_{i,j=1}^{n} a_{ij}h_i h_j
+	\end{equation*}
+	ed i coefficienti reali $a_{ij}$ individuano la matrice simmetrica $A=(a_{ij})$ associata a $q$.
+\end{definition}
+\apref{eq:forma_quadratica}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6372
+ \begin{remark}
+ 	\begin{equation*}
+ 		q(\uline h) = <Hf(\uline x_0)\uline h, \uline h> = \uline h^T Hf(x_0,y_0)\uline h.
+ 	\end{equation*}
+ \end{remark}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6378
+\begin{theorem}[Studio del segno della forma quadratica in due variabili, non ufficiale]
+	Sia $f:A\subset \mathbb{R}^2\rightarrow\mathbb{R}$, $A$ aperto con $f\in C^2(A)$ e sia $\uline x_0 = (x_0,y_0)\in A$ punto critico (stazionario) per $f$. Considerata l'approssimazione di Taylor di $f$ centrata in $\uline x_0$, dove a $q(\uline h)=<Hf(\uline x_0)\uline h, \uline h>$ è associata $A$ (matrice dei coefficienti) è possibile affermare che
+	\begin{enumerate}
+		\item se $\boldsymbol{\det A>0}$ e $ \boldsymbol{\lambda_1\lambda_2>0}$ allora $\boldsymbol q$ è \textbf{definita positiva} (e quindi $\boldsymbol{\uline x_0}$ è un \textbf{minimo locale}),
+		\item se $\boldsymbol{\det A>0}$ e $ \boldsymbol{\lambda_1\lambda_2<0}$ allora $\boldsymbol q$ è \textbf{definita negativa} (e quindi $\boldsymbol{\uline x_0}$ è un \textbf{massimo locale}),
+		\item se $\boldsymbol{\det A<0}$ allora $ \boldsymbol{\lambda_1=0}$  o $\boldsymbol{\lambda_2=0}$ allora $\boldsymbol q$ è \textbf{indefinita} (e quindi $\boldsymbol{\uline x_0}$ è un \textbf{punto di sella}),
+		\item $\boldsymbol{\det A=0}$ allora $\boldsymbol{q}$ è \textbf{semidefinita}.
+	\end{enumerate}
+\end{theorem}
+\apref{th:studio_segno_forma_quadratica}
+\errref{23}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6392
+\begin{definition}[Segno del forma quadratica, non ufficiale]
+	Sia $q:\mathbb{R}^n\rightarrow\mathbb{R}$. $q$ (o la sua matrice associata) si dice
+	\begin{itemize}
+		\item definita positiva se $q(\uline h)>0 \;\forall \uline h\neq \uline 0$ (ovvero sse gli autovalori di $A=(a_{ij})$ sono positivi),
+		\item definita negativa se $q(\uline h)<0 \;\forall \uline h\neq \uline 0$ (ovvero sse gli autovalori di $A=(a_{ij})$ sono negativi),
+		\item indefinita (se cambia di segno, quindi non è possibile assegnargliene uno, ovvero) se $\exists \uline h_1,\uline h_2\neq \uline 0$ tc $q(\uline h_1)<0<q(\uline h_2)$ (sse gli autovalori di $A=(a_{ij})$ sono positivi e negativi).
+	\end{itemize}
+\end{definition}
+\section*{Parte V --- Estremi assoluti e vincolati: procedure degli appunti}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6619-6624
+\begin{frag}{Lista di cose da fare per i punti di minimo/massimo assoluto di $f$ continua su un compatto $K\subset\mathbb R^2$ \cor}
+\paragraph{Lista di cose da fare per determinare i punti di minimo/massimo assoluto per una funzione $\boldsymbol f$ continua su un compatto $\boldsymbol{K\subset\mathbb{R}^2}$:}
+\begin{enumerate}
+	\item  (È necessario intuire la conformazione della funzione per capire se ci sono minimi / massimi visibili, oppure per determinare dei candidati punti critici  nel compatto. Se un massimo è assoluto allora è anche relativo.) Determinare i punti critici della funzione all'interno del compatto, ovvero: ricercare le soluzioni $\triangledown f(x,y) = 0$ in $\overset{\circ}{K}$;
+	\item  (Ci sono candidati sulla frontiera del compatto? Se tali punti sono in un numero finito allora è calcolata la funzione in tali candidati ed in base al valore assunto da $f$, i punti saranno di minimo / massimo assoluto.) Determinare i punti critici in $\partial K$.
+	\item Se i tali punti sono in un numero dinito si calcola il valore che $f$ assume in ognuno di essi e poi, mediante confronto diretto, si determina il valore di massimo e minimo e quindi i punti che li determinano. Se ci sono dei punti in cui $f$ è differenziabile oppure in cui la forntira è regolare a tratti  (Ci sono dei punti di singolarità nella regolarità, come negli spigoli.) è necessario controllare tutti questi punti e calcolare il valore di $f$ in tali punti.
+\end{enumerate}
+\end{frag}
+\errref{24}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:6628
+\begin{definition}[Vincolo]
+	Sia $g:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, $A$ aperto e $g\in C^1(A)$, un vincolo è definito come
+	\begin{equation*}
+		V = \{(x,y)\in A; g(x,y)=k\}\subset A.
+	\end{equation*}
+\end{definition}
+\apref{eq:vincolo_funzione}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:7288
+\begin{theorem}[dei moltiplicatori di Lagrange]
+	Siano $f,g\in C^1(A)$, dove $A\subseteq\mathbb{R}^2$ aperto. \textbf{(Ipotesi)} Se $(x_0,y_0)\in V$ è un punto di estremo (minimo/massimo) vincolato per $f$ nell'insieme (di livello $k$ per $g$) $V=\{(x,y)\in A; g(x,y)= k\}$ e se $\triangledown g(x_0,y_0)\neq\uline 0$ \textbf{\ul{allora} (tesi)} $\exists \lambda_0\in\mathbb{R}$ tale che
+	\begin{equation*}
+		\triangledown f(x_0,y_0)=\lambda_0\, \triangledown g(x_0, y_0).
+	\end{equation*}
+\end{theorem}
+\apref{th:moltiplicatori_lagrange}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:7318
+\begin{definition}[Lagrangiana]
+	Sia $f:A\subseteq\mathbb{R}^2\rightarrow\mathbb{R},\, g:A\rightarrow\mathbb{R}$, $A$ aperto, $f,g\in C^1(A)$. Supposto che $f$ abbia vincolo $V$, la Lagrangiana è definita come
+	\begin{equation*}
+		L(x,y,\lambda) = f(x,y) - \lambda[g(x,y) - b].
+	\end{equation*}
+	($L:\mathbb{R}^3\rightarrow\mathbb{R}$)
+\end{definition}
+\apref{eq:lagrangiana}
+\errref{25}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:7345-7352
+\begin{frag}{Sistema della Lagrangiana}
+\begin{equation*}
+	\triangledown L(x,y,\lambda) = \uline 0 \iff 
+	\begin{cases}
+		\frac{\partial L}{\partial x} (x,y,\lambda) = \frac{\partial f}{\partial x} (x,y) - \lambda \frac{\partial g}{\partial x}(x,y) = 0\\\\
+		\frac{\partial L}{\partial y} (x,y,\lambda) = \frac{\partial f}{\partial y} (x,y) - \lambda \frac{\partial g}{\partial y}(x,y) = 0 \\\\
+		\frac{\partial L}{\partial \lambda} (x,y,\lambda) = -[g(x,y) - k] = 0
+	\end{cases}
+\end{equation*}
+\end{frag}
+\apref{eq:sistema_lagrangiana_0}
+% src: Analisi2/funzioni_di_piu_variabili/funzioni_di_piu_variabili.tex:7365-7370
+\begin{frag}{Come trovare gli estremi vincolati}
+\paragraph{Come trovare gli estremi vincolati?} Per trovare i punti di minimo/massimo per $f$ vincolati su $V=\{(x,y)\in A,\, g(x,y)=k\}$ si procede selezionando tra i punti regolari di $g$, ovvero i punti $(x_0, y_0)$ tali che $\triangledown g(x_0, y_0)\neq(0,0)$ e che sono punti critici liberi della funzione Lagrangiana (i punti tali che $\triangledown L(x,y,\lambda) = \uline 0$) e poi si studia la natura di tali punti  (In questo caso, se $(x_0, y_0)$ è un estremo vincolato di $f$ su $V$ allora $\lambda_0$ è il moltiplicatore di Lagrange fornito dalla tesi del Teorema \text{degli appunti} dei moltiplicatori di Lagrange.) . Ciò è chiamato metodo dei moltiplicatori di Lagrange:
+\begin{enumerate}
+	\item si isolano gli eventuali punti non regolari dell'insieme $g(x,y) = k$  (Se un vincolo presenta spigoli allora è necessario studiare la natura di questi punti singolarmente.),
+	\item si cercano i punti critici liberi della Lagrangiana, cioè la soluzione di \text{degli appunti},
+	\item si determina la natura dei punti critici e per questo risulta utile il Teorema \text{degli appunti} di Weierstrass.
+\end{enumerate}
+\end{frag}
+\section*{Parte VI --- Incrocio con i compiti (Prove.zip)}
+Letto \emph{(tracce stampate: lettura diretta o OCR; non ho verificato le soluzioni a mano)} su 13 compiti distinti, gen 2023 $\to$ giu 2025: lo schema è sempre lo stesso.
+\begin{itemize}
+\item \textbf{Es.~1 --- EDO} (Parte II; appunti pp.~59--101): problema di Cauchy, spesso con ``precisare il più ampio intervallo''.
+\item \textbf{Es.~2 --- integrale doppio} (Parte III; appunti pp.~231--250): dominio con cerchi/corone e valori assoluti (polari), o tra grafici.
+\item \textbf{Es.~3 --- estremi di $f(x,y)$} (Parte IV, V; appunti pp.~202--230): punti critici e natura, oppure massimo/minimo assoluti su un dominio chiuso.
+\item \textbf{Es.~4 --- limite in due variabili}, oppure continuità e derivata direzionale (Parte IV; appunti pp.~116--135 e 164--181).
+\end{itemize}
+\textbf{Tracce EDO verificate a vista sul PDF} (radici e osservazioni tra parentesi sono calcoli miei):
+\begin{itemize}
+\item 13 gen 2025: $y'=\dfrac{y-y^2}{x}$, $y(1)=2$, più ampio intervallo $\to$ variabili separabili + fratti semplici ($\frac{1}{y(1-y)}$); costanti $y\equiv0$, $y\equiv1$.
+\item 21 giu 2024: $y''+4y'+5y=7e^{x}$, $y(0)=1$, $y'(0)=0$, più ampio intervallo $\to$ $\Delta<0$ ($\lambda=-2\pm i$), termine noto esponenziale non in risonanza.
+\item 9 lug 2024: $y''-3y'-18y=11e^{-2x}$ con $y(0)=0$ e $\lim_{x\to+\infty}y(x)=0$ $\to$ $\Delta>0$ ($\lambda=6,\,-3$); la condizione all'infinito elimina $e^{6x}$.
+\item 18 giu 2025: $y''+8y'+16y=3x-2$, $y(0)=0$, $y'(0)=1$ $\to$ $\Delta=0$ ($\lambda=-4$ doppia), termine noto polinomio: è l'esempio ``$8A+16(Ax+B)=3x-2$'' del metodo di somiglianza negli appunti.
+\end{itemize}
+Quindi nei compiti sono usciti tutti e tre i casi del discriminante (aggiungere: separabile e lineare del 1\textdegree{} ordine compaiono in altri compiti).\par
+\textbf{Integrale doppio verificato nel testo del PDF:} 9 lug 2024, $\iint_D\cos^2x\,dx\,dy$ con $D=\{|y|\le\sin x,\ 0\le x\le\pi\}$ $\to$ formula di riduzione su dominio semplice e $\cos^2x=\frac{1+\cos2x}{2}$ (Parte I, duplicazione).
+\bigskip\hrule\bigskip
+
+\chapter{Errata dei sorgenti}
+Le formule copiate sono fedeli al sorgente; qui sono elencati i refusi individuati, con la correzione. Quelli che ho potuto controllare nel testo del PDF del 24 dicembre (Cauchy del 1\textdegree{} ordine, $c_1(x)$ nel caso $\Delta>0$, regola di somiglianza, Jacobiano polare, $\cos(\arccos x)$, Lagrangiana) sono presenti anche lì. L'ultimo gruppo contiene refusi trovati in passaggi non riportati nel formulario.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{funzioni\_elementari.tex:415} (proprietà dei logaritmi). Sorgente: $x,y\in\mathbb R$. Corretto: $x,y\in\mathbb R^+$ (e $a\neq1$).
+\item \textbf{funzioni\_elementari.tex:687} (prima relazione fondamentale). Sorgente: $\sin^2x=1-\cos^2.$ Corretto: $\sin^2x=1-\cos^2x$.
+\item \textbf{funzioni\_elementari.tex:792} (cotangente). Il dominio è scritto con $k\in\mathbb N$. Corretto: $k\in\mathbb Z$.
+\item \textbf{funzioni\_elementari.tex:829} (cosecante). Sorgente: dominio $\mathbb R\setminus\{\frac\pi2+k\pi\}$ (quello della secante). Corretto: $\csc x=\frac1{\sin x}$ è definita su $\mathbb R\setminus\{k\pi\}$.
+\item \textbf{funzioni\_elementari.tex:1457} (duplicazione tangente). Sorgente: $\tan2\alpha=\frac{2\tan\alpha}{1-\tan\alpha}$. Corretto: $\frac{2\tan\alpha}{1-\tan^2\alpha}$.
+\item \textbf{funzioni\_elementari.tex:1495} (bisezione). Per la tangente il sorgente scrive $\frac{\sin(\alpha/2)}{\cos\alpha/2}$ e un segno spurio nel numeratore; corretto: $\tan\frac\alpha2=\frac{\sin(\alpha/2)}{\cos(\alpha/2)}=\pm\sqrt{\frac{1-\cos\alpha}{1+\cos\alpha}}$.
+\item \textbf{funzioni\_elementari.tex:991} (funzioni inverse). Sorgente: $\cos(\arccos x)=\frac1{\sqrt{1+x^2}}$. Corretto: $\cos(\arctan x)=\frac{1}{\sqrt{1+x^2}}$.
+\item \textbf{integrali\_indefiniti.tex:106} (titolo). L'enunciato è l'integrazione \emph{per sostituzione}, ma è intitolato ``Formula di integrazione per parti''.
+\item \textbf{Analisi\_1.pdf, cap.~3, ``Integrali fondamentali''} (non presente nel repository). La prima formula riporta $\arctan(x)+c$ a destra; corretto: $\arctan\big(h(x)\big)+c$.
+\item \textbf{integrali\_indefiniti.tex:288} (fratti semplici, $\Delta>0$). Sorgente: sistema $A+B=p$, $-Ax_1-Bx_2=q$. Dalla riga 282 segue: $A+B=p$, $-Ax_2-Bx_1=q$.
+\item \textbf{EDO.tex:460 e 479} (Cauchy $1^\circ$ ordine). Sorgente: $y'(x)+a(x)f(x)=f(x)$. Corretto: $y'(x)+a(x)\,y(x)=f(x)$ (come nella forma lineare $y'+a(x)y=f(x)$ delle pagine precedenti). Nella formula risolutiva il termine interno $e^{\int_{x_0}^{s}a(\tau)\,ds}$ va letto con $d\tau$.
+\item \textbf{EDO.tex:1253} (caso $\Delta>0$). Sorgente: $z(x)=c_1(x)y_1(x)+c_2y_2(x)$. Corretto: $z(x)=c_1y_1(x)+c_2y_2(x)=c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$ ($c_1$ costante).
+\item \textbf{EDO.tex:1605} (somiglianza, termine noto polinomio). Sorgente: $n_1=n$ se $a,b,c\neq0$. Più precisamente il grado sale solo se $c=0$: $n_1=n$ basta che sia $c\neq0$ (anche con $b=0$); $n_1=n+1$ se $c=0$, $b\neq0$; $n_1=n+2$ se $b=c=0$.
+\item \textbf{teoria\_integrazione.tex:499} (linearità). Sorgente: $\iint[\alpha f+\beta g]=\alpha\iint\alpha f+\beta\iint\beta g$. Corretto: $\alpha\iint f+\beta\iint g$.
+\item \textbf{teoria\_integrazione.tex:733} (riduzione). Sorgente: $y\in[g_1(y),g_2(y)]$. Corretto: $y\in[g_1(x),g_2(x)]$.
+\item \textbf{teoria\_integrazione.tex:743} (additività). Sorgente: $k\in\mathbb R$ finito. Corretto: $k\in\mathbb N$.
+\item \textbf{teoria\_integrazione.tex:1063} (Jacobiano polare). Sorgente: $\rho\cos^2\theta+\rho\sin^2\theta=\theta$. Corretto: $=\rho$, quindi $dx\,dy=\rho\,d\rho\,d\theta$.
+\item \textbf{funzioni\_di\_piu\_variabili.tex:240} (distanza, disuguaglianza triangolare). Sorgente: $d(x,y)\leq d(x,y)+d(y,x)$. Corretto: $d(x,z)\leq d(x,y)+d(y,z)$.
+\item \textbf{funzioni\_di\_piu\_variabili.tex:568} (punto di frontiera). Sorgente: $B(x_0,r)\cap A\cap A^C\neq\emptyset$ (insieme sempre vuoto). Corretto: $\forall r>0$, $B(x_0,r)\cap A\neq\emptyset$ \emph{e} $B(x_0,r)\cap A^C\neq\emptyset$ (e $x_0$ nello spazio ambiente, non necessariamente in $A$).
+\item \textbf{funzioni\_di\_piu\_variabili.tex:4231} (piano tangente). Sorgente: il termine in $(y-y_0)$ usa $\frac{\partial f}{\partial x}(x_0,y_0)$. Corretto: $z=f(x_0,y_0)+\frac{\partial f}{\partial x}(x_0,y_0)(x-x_0)+\frac{\partial f}{\partial y}(x_0,y_0)(y-y_0)$.
+\item \textbf{funzioni\_di\_piu\_variabili.tex:5638} (Taylor II ordine, Peano). Sorgente: gradiente e Hessiana valutati in $x+\theta h$ con resto $o(\|h\|^2)$ (mescola resto di Lagrange e di Peano). Forma standard con resto di Peano\integr: $f(\mathbf x+\mathbf h)=f(\mathbf x)+\langle\nabla f(\mathbf x),\mathbf h\rangle+\tfrac12\langle Hf(\mathbf x)\mathbf h,\mathbf h\rangle+o(\|\mathbf h\|^2)$.
+\item \textbf{funzioni\_di\_piu\_variabili.tex:6119 e seguenti} (osservazione min/max). Per il massimo relativo il sorgente riscrive $f(\mathbf x_0)\leq f(\mathbf x)$. Corretto: $f(\mathbf x_0)\geq f(\mathbf x)$ intorno a $\mathbf x_0$.
+\item \textbf{funzioni\_di\_piu\_variabili.tex:6378} (segno della forma quadratica). I criteri mescolano $\det A$ e $\lambda_1\lambda_2$ (che coincidono) e il punto 3 dice ``$\det A<0$ allora $\lambda_1=0$ o $\lambda_2=0$''. Usare il \emph{Test dell'Hessiana} (riga 6250, riportato nella Parte IV): $\det Hf>0,\,f_{xx}>0$ minimo; $\det Hf>0,\,f_{xx}<0$ massimo; $\det Hf<0$ sella (forma indefinita); $\det Hf=0$ non conclusivo.
+\item \textbf{funzioni\_di\_piu\_variabili.tex:6619--6623} (lista per gli assoluti). Refusi: ``dinito'' $\to$ finito, ``forntira'' $\to$ frontiera, e ``punti in cui $f$ è differenziabile'' va letto ``\emph{non} differenziabile''. Nelle voci 1 e 2 il testo operativo è in una nota a piè di pagina: qui l'ho riportato tra parentesi.
+\item \textbf{funzioni\_di\_piu\_variabili.tex:7321} (Lagrangiana). Sorgente: $L=f-\lambda[g-b]$ mentre il vincolo è $g=k$ (e $\partial_\lambda L=-[g-k]$). Usare $L(x,y,\lambda)=f(x,y)-\lambda[g(x,y)-k]$.
+\item \textbf{integrali\_indefiniti.tex:100} (esempio, non riportato sopra). Sorgente: $\int e^x\sin x\,dx=\frac{e^x}{2}(\sin x-e^x\cos x)+c$. Corretto: $\frac{e^x}{2}(\sin x-\cos x)+c$.
+\end{enumerate}
+
+\end{document}
