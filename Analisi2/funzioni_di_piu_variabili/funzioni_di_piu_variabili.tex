@@ -237,7 +237,7 @@ Inoltre, la distanza euclidea sarà quella sottintesa quando si parla di distanz
     \begin{enumerate}
         \item $\mathbb R\ni d(\uline x, \uline y)\geq 0,\quad\forall\uline x,\uline y\in\mathbb R^n$,
         \item $d(\uline x,\uline y)=0\iff \uline x=\uline y,\quad\forall\uline x,\uline y\in\mathbb R^n$,
-        \item $d(\uline x,\uline y)\leq d(\uline x,\uline y) +d(\uline y,\uline x),\quad\forall\uline x,\uline y\in\mathbb R^n$.
+        \item $d(\uline x,\uline y)\leq d(\uline x,\uline z) +d(\uline z,\uline x),\quad\forall\uline x,\uline y, \uline z\in\mathbb R^n$.
     \end{enumerate}
 \end{definition}
 
@@ -568,7 +568,7 @@ Questa definizione riconduce alla limitatezza delle successioni.
 \begin{definition}[Punto di frontiera]
     $\uline x_0\in A$ si dice punto di frontiera di $A$ se
     \begin{equation*}
-        \exists r>0 \colon B(x_0,r)\cap A \cap A^C \neq \emptyset,
+        \exists r>0 \colon B(x_0,r)\cap A \neq \emptyset\;\land\; B(x_0,r)\cap A^C \neq \emptyset,
     \end{equation*}
     ovvero se è non è né esterno né interno.
 \end{definition}
@@ -4228,7 +4228,7 @@ fornisce un'approssimazione di $f(\uline x)$ nel punto $\uline x_0$ a meno di un
 \begin{definition}[Piano tangente al grafico di una funzione (con $n=2$)]\footnote{Slide 5 PDF 16.}
 	Sia $f:A\subseteq \mathbb{R}^2\rightarrow\mathbb{R}$, con $P_0=(x_0,y_0)\in A$. È supposto che $f$ sia differenziabile in $P_0$. L'equazione del piano tangente al grafico nel punto $P_0$ è data da
 	\begin{equation}\label{eq:piano_tangente_grafico_due_variabili}
-			z=f(x_0, y_0) + \frac{\partial f}{\partial x} (x_0, y_0) \overbrace{\underbrace{(x-x_0)}_{x = x_0 + h} }^{h=x-x_0}+ \frac{\partial f}{\partial x} (x_0,y_0) \overbrace{\underbrace{(y-y_0)}_{y=y_0+k}}^{k=y-y_0}
+			z=f(x_0, y_0) + \frac{\partial f}{\partial x} (x_0, y_0) \overbrace{\underbrace{(x-x_0)}_{x = x_0 + h} }^{h=x-x_0}+ \frac{\partial f}{\partial y} (x_0,y_0) \overbrace{\underbrace{(y-y_0)}_{y=y_0+k}}^{k=y-y_0}
 	\end{equation}
 \end{definition}
 
@@ -5638,7 +5638,7 @@ Sia la Definizione \ref{eq:funzione_composta_curva} di funzione composta ad una 
 \begin{definition}[Formula di Taylor al secondo ordine ($k=2$) con resto di Peano (come $o-$piccolo)]
 	Sia $f:A\subseteq\mathbb{R}^n\rightarrow\mathbb{R}$, con $f\in C^2(A)$ e siano $\uline x, \uline x+\uline h\in\mathbb{R}$ con $\uline h\neq\uline 0$, tale che $[\uline x, \uline x+\uline h] \subset A$ allora
 	\begin{equation}\label{eq:formula_taylor_secondo_ordine_resto_peano_o_piccolo}
-		f(\uline x+\uline h) = f(\uline x) + <\triangledown f(\uline x + \theta \uline h), \uline h> + \uline{\frac{1}{2} <Hf(\uline x + \theta \uline h)\uline h, \uline h>}_{(a)} + o(||h||^2)\quad \text{per }\uline h\rightarrow\uline 0.
+		f(\uline x+\uline h) = f(\uline x) + <\triangledown f(\uline x), \uline h> + \uline{\frac{1}{2} <Hf(\uline x + \theta \uline h)\uline h, \uline h>}_{(a)} + o(||\uline h||^2)\quad \text{per }\uline h\rightarrow\uline 0.
 	\end{equation}
 \end{definition}
 
@@ -6127,7 +6127,7 @@ $\qed$
 	\end{equation}
 	Se $x_0$ è un punto di massimo relativo allora
 	\begin{equation*}
-		f(\uline x_0)\leq f(\uline x)\quad \forall\uline x\in B(\uline x_0,r)\cap A,\; r>0,
+		f(\uline x_0)\geq f(\uline x)\quad \forall\uline x\in B(\uline x_0,r)\cap A,\; r>0,
 	\end{equation*}
 	ovvero (il segno è sempre non positivo e l'immagine di $f$ è sempre minore uguale di $f(\uline x_0)$)
 	\begin{equation*}
@@ -6376,7 +6376,7 @@ La forma quadratica è una funzione che associa ad un vettore in $\mathbb{R}^n$ 
  \end{remark}
 
 \begin{theorem}[Studio del segno della forma quadratica in due variabili, non ufficiale]\label{th:studio_segno_forma_quadratica}\footnote{Slide 16 PDF 23.}
-	Sia $f:A\subset \mathbb{R}^2\rightarrow\mathbb{R}$, $A$ aperto con $f\in C^2(A)$ e sia $\uline x_0 = (x_0,y_0)\in A$ punto critico (stazionario) per $f$. Considerata l'approssimazione di Taylor di $f$ (\ref{eq:approssimazione_taylor_forma_quadratica_estremo}) centrata in $\uline x_0$, dove a $q(\uline h)=<Hf(\uline x_0)\uline h, \uline h>$ è associata $A$ (matrice dei coefficienti) è possibile affermare che
+	Sia $f:A\subset \mathbb{R}^2\rightarrow\mathbb{R}$, $I$ aperto con $f\in C^2(I)$ e sia $\uline x_0 = (x_0,y_0)\in I$ punto critico (stazionario) per $f$. Considerata l'approssimazione di Taylor di $f$ (\ref{eq:approssimazione_taylor_forma_quadratica_estremo}) centrata in $\uline x_0$, dove a $q(\uline h)=<Hf(\uline x_0)\uline h, \uline h>$ è associata $A$ (matrice dei coefficienti) è possibile affermare che
 	\begin{enumerate}
 		\item se $\boldsymbol{\det A>0}$ e $ \boldsymbol{\lambda_1\lambda_2>0}$ allora $\boldsymbol q$ è \textbf{definita positiva} (e quindi $\boldsymbol{\uline x_0}$ è un \textbf{minimo locale}),
 		\item se $\boldsymbol{\det A>0}$ e $ \boldsymbol{\lambda_1\lambda_2<0}$ allora $\boldsymbol q$ è \textbf{definita negativa} (e quindi $\boldsymbol{\uline x_0}$ è un \textbf{massimo locale}),
@@ -6620,7 +6620,7 @@ Fino ad adesso sono stati considerati punti di massimo e di minimo liberi, ovver
 \begin{enumerate}
 	\item \footnote{È necessario intuire la conformazione della funzione per capire se ci sono minimi / massimi visibili, oppure per determinare dei candidati punti critici  nel compatto. Se un massimo è assoluto allora è anche relativo.} Determinare i punti critici della funzione all'interno del compatto, ovvero: ricercare le soluzioni $\triangledown f(x,y) = 0$ in $\overset{\circ}{K}$;
 	\item \footnote{Ci sono candidati sulla frontiera del compatto? Se tali punti sono in un numero finito allora è calcolata la funzione in tali candidati ed in base al valore assunto da $f$, i punti saranno di minimo / massimo assoluto.} Determinare i punti critici in $\partial K$.
-	\item Se i tali punti sono in un numero dinito si calcola il valore che $f$ assume in ognuno di essi e poi, mediante confronto diretto, si determina il valore di massimo e minimo e quindi i punti che li determinano. Se ci sono dei punti in cui $f$ è differenziabile oppure in cui la forntira è regolare a tratti \footnote{Ci sono dei punti di singolarità nella regolarità, come negli spigoli.} è necessario controllare tutti questi punti e calcolare il valore di $f$ in tali punti.
+	\item Se i tali punti sono in un numero finito si calcola il valore che $f$ assume in ognuno di essi e poi, mediante confronto diretto, si determina il valore di massimo e minimo e quindi i punti che li determinano. Se ci sono dei punti in cui $f$ non è differenziabile oppure in cui la frontiera è regolare a tratti \footnote{Ci sono dei punti di singolarità nella regolarità, come negli spigoli.} è necessario controllare tutti questi punti e calcolare il valore di $f$ in tali punti.
 \end{enumerate}
 
 Potrebbe capitare che i punti della funzione da studiare debbano verificare un vincolo e che tale vincolo sia esprimibile attraverso coordinate parametriche, potendo così rincondurre il problema della ricerca del massimo/minimo a quello di una funzione di una variabile: se è possibile parametrizzare il vincolo, calcolando la funzione sul vincolo, la funzione diventa ad una variabile e risulta possibile utilizzare i metodi appresi ad Analisi 1 per stabilire la natura dei punti critici, invece di applicare il metodo dei moltiplicatori di Lagrange.
@@ -7318,7 +7318,7 @@ e quindi trovare i punti critici di $f$ significa risolvere il sistema
 \begin{definition}[Lagrangiana]\footnote{Slide 3 PDF 24.}
 	Sia $f:A\subseteq\mathbb{R}^2\rightarrow\mathbb{R},\, g:A\rightarrow\mathbb{R}$, $A$ aperto, $f,g\in C^1(A)$. Supposto che $f$ abbia vincolo $V$, la Lagrangiana è definita come
 	\begin{equation}\label{eq:lagrangiana}
-		L(x,y,\lambda) = f(x,y) - \lambda[g(x,y) - b].
+		L(x,y,\lambda) = f(x,y) - \lambda[g(x,y) - k].
 	\end{equation}
 	($L:\mathbb{R}^3\rightarrow\mathbb{R}$)
 \end{definition}

@@ -97,13 +97,13 @@ La scelta di $F'(x)$ e di $G(x)$ è determinata dalla facilità di integrazione 
     \end{equation*}
     quindi
     \begin{equation*}
-        \int e^x\sin x\, dx= \frac{e^x}{2}(\sin x - e^x\cos x) + c.
+        \int e^x\sin x\, dx= \frac{e^x}{2}(\sin x - \cos x) + c.
     \end{equation*}
 \end{example}
 
 \subsubsection{Integrazione per sostituzione}
 Dalla regola di derivazione delle funzioni composte è possibile affermare che per costruire la primitiva di $f(g(t))g'(t)$ è sufficiente prendere una primitiva di $F$ di $f$ e calcolare $F(g(t))$, quindi è data la seguente definizione.
-\begin{definition}[Formula di integrazione per parti]
+\begin{definition}[Formula di integrazione per sostituzione]
     \begin{equation*}
         \int f(g(t))g'(t)\, dt= \int f(x)\, dx \text{ con } x=g(t),\, g'(t)\, dt=dx.
     \end{equation*}
@@ -285,7 +285,7 @@ $A$ e $B$ sono trovati risolvendo il seguente sistema:
 \begin{equation*}
     \begin{cases}
         A+B &= p\\
-        -Ax_1-Bx_2 &= q
+        -Ax_2-Bx_1 &= q
     \end{cases}
 \end{equation*}
 

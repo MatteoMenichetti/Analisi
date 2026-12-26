@@ -413,7 +413,7 @@ Data la funzione $f(x)=x^\alpha$, sono distinti i seguenti casi:
 Vedere Figura \ref{fig:confronto-esponenziale-logaritmo}.
 
 \begin{property}[Proprietà dei logaritmi]
-Fissata $a\in\mathbb R^+$ e dati $x,y\in\mathbb R$, allora:
+Fissata $a\in\mathbb R^+\backslash\{0\}$ e dati $x,y\in\mathbb R^+$, allora:
     \begin{enumerate}
         \item $\log_a(xy)=\log_a(x)+\log_a(y)$,
         \item $\log_a\left(\frac{x}{y}\right)=\log_a(x)-\log_a(y)$,
@@ -689,7 +689,7 @@ Sulla circonferenza goniometrica sono definite le funzioni seno, coseno e tangen
     \begin{equation}\label{eq:prima_relazione_fondamentale_goniometria}
         \begin{matrix}
             \cos^2x=1-\sin^2x,\\
-            \sin^2x=1-\cos^2.
+            \sin^2x=1-\cos^2x.
         \end{matrix}
     \end{equation}
 \end{definition}
@@ -829,7 +829,7 @@ Con lo stesso criterio di reciprocità sono definite le seguenti funzioni.
 \begin{definition}[Cosecante]
     La funzione
     \begin{equation*}
-        \csc x=\frac{1}{\sin x}\colon\mathbb R\backslash\left\{\frac{\pi}{2}+k\pi\right\}\rightarrow\mathbb R
+        \csc x=\frac{1}{\sin x}\colon\mathbb R\backslash\left\{k\pi\right\}\rightarrow\mathbb R
     \end{equation*}
     rappresenta l'ordinata di un punto $C$ (vedere Figura \ref{fig:circonferenza_goniometrica_cosecante}) descritto dall'angolo $x$ sulla circonferenza goniometrica.
 \end{definition}
@@ -992,7 +992,7 @@ Le funzioni gonometriche non sono invertibili, ma selezionando un tratto monoton
     \begin{equation*}
         \begin{matrix}
             \sin(\arctan x) &=& \frac{x}{\sqrt{1+x^2}}\\\\
-            \cos(\arccos x) &=& \frac{1}{\sqrt{1+x^2}}.
+            \cos(\arctan x) &=& \frac{1}{\sqrt{1+x^2}}.
         \end{matrix}
     \end{equation*}
 \end{definition}
@@ -1454,7 +1454,7 @@ Le formule i duplicazione sono casi particolari delle formule di addizione e sot
 
 \begin{definition}[Formula duplicazione $\tan x$]
     \begin{equation*}
-        \tan(2\alpha)=\tan(\alpha+\alpha)=\frac{\tan\alpha+\tan\alpha}{1-\tan\alpha\tan\alpha}=\frac{2\tan\alpha}{1-\tan\alpha}.
+        \tan(2\alpha)=\tan(\alpha+\alpha)=\frac{\tan\alpha+\tan\alpha}{1-\tan\alpha\tan\alpha}=\frac{2\tan\alpha}{1-\tan^2\alpha}.
     \end{equation*}
 \end{definition}
 
@@ -1500,7 +1500,7 @@ Le formule di bisezione sono ricavate dalla formula di duplicazione del seno sos
         \end{matrix}
     \end{equation*}
     \begin{equation*}
-        \tan\left(\frac{\alpha}{2}\right)=\frac{\sin\frac{\alpha}{2}}{\frac{\cos\alpha}{2}}=\frac{\pm\sqrt{\frac{\-\cos\alpha}{2}}}{\pm\sqrt{\frac{1+\cos\alpha}{2}}}=\pm\sqrt{\frac{1-\cos\alpha}{1+\cos\alpha}}.
+        \tan\left(\frac{\alpha}{2}\right)=\frac{\sin\frac{\alpha}{2}}{\cos\frac{\alpha}{2}}=\frac{\sqrt{\frac{\-\cos\alpha}{2}}}{\sqrt{\frac{1+\cos\alpha}{2}}}=\pm\sqrt{\frac{1-\cos\alpha}{1+\cos\alpha}}.
     \end{equation*}
 \end{definition}
 

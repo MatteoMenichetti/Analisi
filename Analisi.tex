@@ -135,7 +135,7 @@
 
 \newglossaryentry{differenziale}{
     name=differenziale,
-    description={Il differenziale di un funzione quantifica la variazione infinitesimale della funzione rispetto ad una variabile indipendente, ovvero: rappresenta la principale parte di cambiamento in funzione rispetto alla variabile indipendente. Per una funzione $y=f(x)$ di una sola variabile $x$, il differenziale $dy$ è rappresentato come
+    description={Il differenziale di un funzione quantifica la variazione infinitesimale della funzione rispetto ad una variabile indipendente, ovvero: rappresenta la principale parte di cambiamento  rispetto alla variabile indipendente (quanto cambia l'altezza se ti sposti lungo la retta tangente anziché seguire la curva). Per una funzione $y=f(x)$ di una sola variabile $x$, il differenziale $dy$ è rappresentato come
     \begin{equation*}
         dy=f'(x)dx,
     \end{equation*}
@@ -293,6 +293,11 @@
 	description={Dato $p(\lambda)$ polinomio a coefficienti reali (definito come (\ref{eq:equazione_caratteristica_associata_omogenea})) e $\alpha + i \beta$ una sua radice, allora il \gls{complesso coniugato} $\alpha - i\beta$ è anch'esso radice di $p(\lambda)$}
 }
 
+\newglossaryentry{identicamente}{
+	name = identicamente,
+	description = {Termine associato ad una funzione, significa che la proprietà legata alla funzione è valida $\forall x\in D$, dove $D$ è il dominio della funzione. Ad esempio nel Teorema \ref{th:f'_identicamente_nulla} si itende $f'(x)=0\; \forall x\in(a,b)$.}
+}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%
 
 \makeatletter
@@ -312,5 +317,7 @@
 \include{Analisi1/main}
 
 \include{Analisi2/main}
+
+\include{Formulari/main}
 
 \end{document}

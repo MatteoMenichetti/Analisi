@@ -19,7 +19,7 @@ Se la velocità è irregolare può essere più accurato calcolare la velocità i
 
 La retta passante per $x_0$ con coefficiente angolare pari a
 \begin{equation*}
-    m=\lim_{x\rightarrow x_0}\frac{f(x)-s(t_0)}{x-x_0}.
+    m=\lim_{x\rightarrow x_0}\frac{f(x)-f(t_0)}{x-x_0}.
 \end{equation*}
 è detta retta tangente al grafico di $f$ nel punto di ascissa $x_0$.
 
@@ -73,7 +73,7 @@ Non vale il viceversa:
 \begin{theorem}
     Se $f$ e $g$ sono funzioni derivabili in $x$, allora valgono le seguenti regole di derivazione:
     \begin{equation*}
-        \frac{d}{dx}(\alpha f+\beta g)(x) = \alpha\frac{df}{dx}(x)+\beta\frac{dg}{dx}(x) \quad\text{\textbf{Linearita'}}
+        \frac{d}{dx}(\alpha f+\beta g)(x) = \alpha\frac{df}{dx}(x)+\beta\frac{dg}{dx}(x) \quad\text{\textbf{Linearità}}
     \end{equation*}
     \begin{equation*}
         \frac{d}{dx}(f\cdot g)(x) = \frac{df}{dx}(x)g(x)+f(x)\frac{dg}{dx}(x)
@@ -192,7 +192,7 @@ Un punto di massimo o minimo relativo sono estremi locali. Per ulteriori informa
 \begin{theorem}[Cauchy]
     Siano $f$ e $g$ continue in $[a,b]$ e derivabili in $(a,b)$ con $g'(x)\neq 0$. Esiste $x_0\in(a,b)$ tale che
     \begin{equation*}
-        \frac{f'(x)}{g'(x)}=\frac{f(b)-f(a)}{g(b)-g(a)}.
+        \frac{f'(x_0)}{g'(x_0)}=\frac{f(b)-f(a)}{g(b)-g(a)}.
     \end{equation*}
 \end{theorem}
 
@@ -202,8 +202,8 @@ Un punto di massimo o minimo relativo sono estremi locali. Per ulteriori informa
     Conseguenza del teorema è che esiste una retta tangente al grafico di $f$ nel punto $(x_0, f(x_0))$ parallela alla retta passante per gli estremi $(a,f(a))$ e $(b, f(b))$ (i coefficienti, ovvero le derivate prime delle rette, sono uguali).
 \end{remark}
 
-\begin{theorem}
-    Data $f(x)$, continua in $[a,b]$ e derivabile in $(a,b)$, se risulta identicamente $f'(x)=0$ allora $f$ è costante in $[a,b]$.
+\begin{theorem}\label{th:f'_identicamente_nulla}
+    Data $f(x)$, continua in $[a,b]$ e derivabile in $(a,b)$, se risulta \gls{identicamente} $f'(x)=0$ allora $f$ è costante in $[a,b]$.
 \end{theorem}
 
 \begin{theorem}
